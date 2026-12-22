@@ -1,0 +1,2 @@
+import { open } from './run.mjs'; const f = process.argv[2]; const { b, p, errs } = await open(f, { query: '?seed=77', w: 640, h: 360 });
+console.log('gpu per cycle of 9 levels', await p.evaluate(async () => { await new Promise(r => setTimeout(r, 800)); __game.act('pause', true); const o = []; for (let k = 0; k < 4; k++) { for (let i = 1; i < 10; i++) { __game.act('depth', i); __game.act('step', 20); __game.act('frame'); } o.push(JSON.stringify(__game.state().gpu)); } return o; }), errs); await b.close();
