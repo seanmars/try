@@ -7,32 +7,39 @@ function joint(parent, geo, mat, x, y, z, cast = true) { const o = geo ? new T.M
 /* every joint eases toward its target pose, so states blend without keyframe clips */
 const ease1 = (o, ax, v, l, dt) => { o.rotation[ax] = damp(o.rotation[ax], v, l, dt); };
 
-const CLK = C('#7a2c26'), CLK2 = C('#56201d'), STEEL = C('#a5adb8'), STEEL2 = C('#7b838f'), LEATH = C('#5c4230'), PANT = C('#403d44'), BOOT = C('#33271f'), SKIN = C('#c08f6c'), DARK = C('#0d0b0c');
-const HG = {
-  hips: geoOf(b => { b.box(.32, .18, .22, 0, 0, 0, LEATH); b.box(.36, .07, .26, 0, .08, 0, BOOT); b.box(.09, .09, .04, 0, .08, .14, GOLD, { mat: M_STEEL }); for (const s of [-1, 1]) b.box(.15, .2, .05, s * .1, -.1, .12, STEEL2, { mat: M_IRON, rx: -.12 }); b.box(.1, .12, .08, .19, -.02, .05, LEATH); }),
-  torso: geoOf(b => { b.box(.32, .2, .22, 0, .12, 0, LEATH, { tx: 1.12 }); b.box(.38, .3, .27, 0, .34, .01, STEEL, { mat: M_STEEL, tx: 1.05, tz: .9 }); b.box(.05, .28, .29, 0, .34, .015, STEEL2, { mat: M_STEEL }); b.box(.44, .1, .3, 0, .5, -.01, CLK); b.box(.5, .1, .32, 0, .46, -.03, CLK2, { tx: .8 }); }),
-  head: geoOf(b => { b.box(.19, .2, .18, 0, .1, .02, SKIN); b.box(.17, .07, .03, 0, .05, .115, C('#5a3a28')); for (const s of [-1, 1]) b.box(.035, .035, .02, s * .05, .12, .115, C('#ffe2b0'), { mat: glow(.55) }); b.ball(.185, 0, .15, -.035, CLK, { det: 1, sy: 1.1, sz: 1.05 }); b.box(.3, .09, .2, 0, .26, .07, CLK, { rx: .25, tx: .7 }); for (const s of [-1, 1]) b.box(.06, .26, .2, s * .125, .12, .05, CLK2, { rz: s * .1 }); b.box(.12, .16, .16, 0, .2, -.18, CLK2, { rx: -.6, tx: .4, tz: .4 }); b.box(.3, .1, .28, 0, .0, -.02, CLK2); }),
-  armL: geoOf(b => { b.box(.12, .27, .13, 0, -.12, 0, LEATH); b.box(.2, .13, .22, .03, .01, 0, STEEL, { mat: M_STEEL, tx: .7, tz: .7 }); }),
-  fore: geoOf(b => { b.box(.1, .24, .11, 0, -.11, 0, LEATH); b.box(.125, .14, .13, 0, -.12, 0, STEEL2, { mat: M_IRON }); b.box(.1, .1, .1, 0, -.27, 0, BOOT); }),
-  thigh: geoOf(b => { b.box(.145, .38, .16, 0, -.18, 0, PANT, { tx: 1.12 }); }),
-  shin: geoOf(b => { b.box(.12, .32, .13, 0, -.14, 0, BOOT); b.box(.13, .13, .05, 0, -.03, .075, STEEL2, { mat: M_IRON }); b.box(.145, .1, .25, 0, -.35, .045, BOOT); }),
-  cape: geoOf(b => { b.box(.44, .4, .045, 0, -.18, 0, CLK, { tx: .82 }); }),
-  cape2: geoOf(b => { b.box(.5, .4, .04, 0, -.18, 0, CLK2, { tx: .88 }); for (let i = 0; i < 4; i++) b.box(.09, .12, .035, -.18 + i * .12, -.4, 0, CLK2, { rz: i % 2 ? .3 : -.2 }); }),
-  sword: geoOf(b => { b.box(.05, .05, .2, 0, 0, -.03, LEATH); b.ball(.045, 0, 0, -.15, GOLD, { mat: M_STEEL }); b.box(.26, .05, .05, 0, 0, .08, GOLD, { mat: M_STEEL }); const c = C('#c6d0dc'), c2 = C('#8f9aa8'), z0 = .1, z1 = .86, w = .05, t = .018, m = [.05, .85, .1, 0]; for (const s of [-1, 1]) { const A = [0, s * t, z0], B = [0, s * t, z1], L1 = [-w, 0, z0], L2 = [-w * .8, 0, z1], R1 = [w, 0, z0], R2 = [w * .8, 0, z1], TP = [0, 0, z1 + .13]; const o = [0, 0, .4]; b.quadOut(A, B, L2, L1, o, c, m); b.quadOut(A, B, R2, R1, o, c2, m); b.triOut(B, L2, TP, o, c, m); b.triOut(B, R2, TP, o, c2, m); } }),
-  torch: geoOf(b => { b.cyl(.036, .026, .5, 6, 0, .08, 0, WOOD2); b.cyl(.075, .05, .13, 7, 0, .36, 0, C('#2a1a12')); b.cyl(.062, .062, .03, 7, 0, .29, 0, IRON, { mat: M_IRON }); b.cyl(.082, .076, .03, 7, 0, .41, 0, C('#ff8a30'), { mat: glow(1.8) }); }),
-};
+const STEEL = C('#a5adb8'), STEEL2 = C('#7b838f'), LEATH = C('#5c4230'), DARK = C('#0d0b0c');
 function humanoid(g, d, mat) {
   const r = { mat }, root = new T.Group(); r.root = root; r.d = d;
   r.body = joint(root, null, null, 0, d.hip, 0); r.hips = joint(r.body, g.hips, mat, 0, 0, 0); r.torso = joint(r.body, g.torso, mat, 0, d.waist, 0); r.head = joint(r.torso, g.head, mat, 0, d.neck, d.headZ || 0);
   for (const [k, s] of [['L', 1], ['R', -1]]) {
-    r['a' + k] = joint(r.torso, g['arm' + k] || g.armL, mat, s * d.shW, d.sh, 0, !(d.torch && k === 'L')); r['a' + k].rotation.order = 'YXZ'; if (k === 'R' && !g.armR) r.aR.scale.x = 1; r['f' + k] = joint(r['a' + k], g.fore, mat, 0, -d.ua, 0, !(d.torch && k === 'L'));
+    r['a' + k] = joint(r.torso, g['arm' + k] || g.armL, mat, s * d.shW, d.sh, 0); r['a' + k].rotation.order = 'YXZ'; if (k === 'R' && !g.armR) r.aR.scale.x = 1; r['f' + k] = joint(r['a' + k], g.fore, mat, 0, -d.ua, 0);
     r['l' + k] = joint(r.body, g.thigh, mat, s * d.hipW, -.03, 0); r['s' + k] = joint(r['l' + k], g.shin, mat, 0, -d.th, 0);
   } return r;
 }
 const hero = { isHero: true, x: 0, z: 0, y: 0, vx: 0, vz: 0, kx: 0, kz: 0, r: .3, mass: 2.2, yaw: 0, ph: 0, spd: 0 };
+const HERO_JOINTS = ['body', 'hips', 'torso', 'head', 'aL', 'fL', 'lL', 'sL', 'aR', 'fR', 'lR', 'sR', 'cape', 'cape2', 'sword', 'torch', 'tip'];
+const TORCH_ARM = ['aL', 'fL', 'torch'];
+async function loadModel(name) {
+  const bytes = Uint8Array.from(atob(MODELS[name]), c => c.charCodeAt(0));
+  return (await new T.GLTFLoader().parseAsync(bytes.buffer, '')).scene;
+}
+function bindRig(root, joints, o) {
+  const mat = uberFromModel(root.getObjectByProperty('isMesh', true).material, o), r = { mat, root };
+  for (const name of joints) {
+    r[name] = root.getObjectByName(name);
+    if (!r[name]) throw new Error(`model has no joint "${name}"`);
+  }
+  root.traverse(m => {
+    if (!m.isMesh) return;
+    m.material = mat;
+    m.castShadow = m.receiveShadow = true;
+  });
+  return r;
+}
 {
-  const mat = uber({ rim: 0x2a1c12 }); const r = hero.rig = humanoid(HG, { hip: .8, waist: .08, neck: .55, headZ: .01, shW: .255, sh: .46, ua: .27, hipW: .1, th: .37, torch: true }, mat);
-  r.cape = joint(r.torso, HG.cape, mat, 0, .48, -.17); r.cape2 = joint(r.cape, HG.cape2, mat, 0, -.36, 0); r.sword = joint(r.fR, HG.sword, mat, 0, -.27, 0); r.torch = joint(r.fL, HG.torch, mat, 0, -.27, 0, false); r.tip = joint(r.torch, null, null, 0, .44, 0); r.torch.rotation.order = 'ZXY'; scene.add(r.root);
+  const r = hero.rig = bindRig(await loadModel('hero'), HERO_JOINTS, { rim: 0x2a1c12 });
+  for (const name of TORCH_ARM) r[name].castShadow = false;
+  r.aL.rotation.order = r.aR.rotation.order = 'YXZ'; r.torch.rotation.order = 'ZXY'; scene.add(r.root);
 }
 function legs(r, ph, A, crouch, dt, l = 22) { ease1(r.lL, 'x', -Math.sin(ph) * A - crouch * .7, l, dt); ease1(r.lR, 'x', Math.sin(ph) * A - crouch * .5, l, dt); ease1(r.sL, 'x', Math.max(0, Math.cos(ph)) * A * 1.5 + crouch * 1.1 + .05, l, dt); ease1(r.sR, 'x', Math.max(0, -Math.cos(ph)) * A * 1.5 + crouch * 1.1 + .05, l, dt); }
 

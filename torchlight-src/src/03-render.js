@@ -29,12 +29,23 @@ function uber(o = {}) {
   m.userData.u = u;
   m.onBeforeCompile = uberCompile; m.customProgramCacheKey = () => 'uber'; return m;
 }
+function uberFromModel(source, o) {
+  if (!source.map) throw new Error(`model material "${source.name}" has no base color texture`);
+  const m = uber(o); m.vertexColors = false; m.emissive.copy(source.emissive);
+  for (const k of ['map', 'metalnessMap', 'roughnessMap', 'emissiveMap', 'metalness', 'roughness', 'emissiveIntensity']) m[k] = source[k];
+  return m;
+}
 function uberCompile(sh) {
   Object.assign(sh.uniforms, U, this.userData.u);
   sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
     attribute vec4 aMat; varying vec4 vMat; varying vec3 vWP; varying vec3 vOP; varying vec3 vON; uniform float uTime;`)
     .replace('#include <begin_vertex>', `#include <begin_vertex>
-    vMat=aMat; vOP=position; vON=normal;
+    #ifdef USE_MAP
+    vMat=vec4(0.);
+    #else
+    vMat=aMat;
+    #endif
+    vOP=position; vON=normal;
     if(aMat.w>2.5){ vec3 q=(modelMatrix*vec4(position,1.)).xyz; float k=max(0.,2.4-q.y)*.05; transformed.x+=sin(uTime*1.3+q.y*2.+q.z)*k; transformed.z+=sin(uTime*1.1+q.y*2.+q.x)*k; }
     vWP=(modelMatrix*vec4(transformed,1.)).xyz;`);
   sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
@@ -58,12 +69,22 @@ function uberCompile(sh) {
         vec2 w=wetAt(vWP.xz)*step(-.2,vWP.y); wet=w.x; diffuseColor.rgb*=1.-.55*smoothstep(.12,.42,w.y); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.45,.55,.62),wet);
         float em=texture2D(tWet,duv).g; ember=smoothstep(.42,.95,em+(n2.r-.5)*.6)*(.6+.4*sin(uTime*1.7+n1.r*20.));
       } }`)
-    .replace('#include <roughnessmap_fragment>', `float roughnessFactor=mix(mix(roughness,.36,vMat.y),.17,wet);`)
-    .replace('#include <metalnessmap_fragment>', `float metalnessFactor=vMat.y*.55;`)
+    .replace('#include <roughnessmap_fragment>', `
+    #ifdef USE_ROUGHNESSMAP
+    #include <roughnessmap_fragment>
+    #else
+    float roughnessFactor=mix(mix(roughness,.36,vMat.y),.17,wet);
+    #endif`)
+    .replace('#include <metalnessmap_fragment>', `
+    #ifdef USE_METALNESSMAP
+    #include <metalnessmap_fragment>
+    #else
+    float metalnessFactor=vMat.y*.55;
+    #endif`)
     .replace('#include <normal_fragment_maps>', `
     normal=normalize(normal+mat3(viewMatrix)*bumpW*(1.-wet));
     if(wet>.01){ vec2 rp=vec2(sin(vWP.x*9.+uTime*1.6+sin(vWP.z*7.)),cos(vWP.z*8.-uTime*1.3+sin(vWP.x*6.)))*.035; normal=normalize(mix(normal,mat3(viewMatrix)*normalize(vec3(rp.x,1.,rp.y)),wet)); }`)
-    .replace('#include <emissivemap_fragment>', `
+    .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
     totalEmissiveRadiance+=baseC*vMat.x*uGlowK+vec3(1.,.20,.03)*ember*1.25;
     float rimF=pow(1.-clamp(normal.z,0.,1.),2.2); totalEmissiveRadiance+=uRim*rimF;`)
     .replace('#include <opaque_fragment>', `outgoingLight=mix(outgoingLight,vec3(1.15,1.08,.98),uFlash);
