@@ -1,0 +1,1730 @@
+# 遊戲製作專業術語表
+
+格式: 英文(台灣正體中文翻譯): 解釋
+
+## 目錄
+
+1. [遊戲類型](#1-遊戲類型)
+2. [遊戲設計與企劃](#2-遊戲設計與企劃)
+3. [玩法機制與戰鬥](#3-玩法機制與戰鬥)
+4. [手感與回饋](#4-手感與回饋)
+5. [關卡設計與世界建構](#5-關卡設計與世界建構)
+6. [數值與經濟系統](#6-數值與經濟系統)
+7. [敘事與劇本](#7-敘事與劇本)
+8. [玩家心理與體驗](#8-玩家心理與體驗)
+9. [遊戲程式架構](#9-遊戲程式架構)
+10. [程式基礎與設計模式](#10-程式基礎與設計模式)
+11. [數學與幾何](#11-數學與幾何)
+12. [物理與碰撞](#12-物理與碰撞)
+13. [遊戲 AI 與尋路](#13-遊戲-ai-與尋路)
+14. [程序化生成](#14-程序化生成)
+15. [網路與多人連線](#15-網路與多人連線)
+16. [圖學與算繪管線](#16-圖學與算繪管線)
+17. [光照與陰影](#17-光照與陰影)
+18. [Shader 與材質](#18-shader-與材質)
+19. [後製處理與畫面風格](#19-後製處理與畫面風格)
+20. [攝影機與鏡頭](#20-攝影機與鏡頭)
+21. [特效](#21-特效)
+22. [美術基礎與概念設計](#22-美術基礎與概念設計)
+23. [2D 美術與像素藝術](#23-2d-美術與像素藝術)
+24. [3D 建模與貼圖](#24-3d-建模與貼圖)
+25. [動畫與綁定](#25-動畫與綁定)
+26. [UI 與 UX](#26-ui-與-ux)
+27. [音效與音訊技術](#27-音效與音訊技術)
+28. [音樂](#28-音樂)
+29. [效能與最佳化](#29-效能與最佳化)
+30. [引擎工具與資源流程](#30-引擎工具與資源流程)
+31. [測試與品質保證](#31-測試與品質保證)
+32. [製作管理與團隊](#32-製作管理與團隊)
+33. [發行營運與商業](#33-發行營運與商業)
+34. [平台與輸入裝置](#34-平台與輸入裝置)
+35. [無障礙與在地化](#35-無障礙與在地化)
+36. [VR 與 AR](#36-vr-與-ar)
+37. [Web 遊戲技術](#37-web-遊戲技術)
+
+## 1. 遊戲類型
+
+- Action Game(動作遊戲): 以反應速度和操作技巧為核心的遊戲.
+- Action RPG, ARPG(動作角色扮演遊戲): 結合即時戰鬥和角色成長的遊戲.
+- Role-Playing Game, RPG(角色扮演遊戲): 玩家扮演角色, 並透過劇情和數值成長推進的遊戲.
+- Turn-Based RPG(回合制角色扮演遊戲): 雙方輪流行動的 RPG.
+- Tactical RPG, SRPG(戰棋遊戲): 在格狀地圖上移動單位並進行回合戰鬥的 RPG.
+- MMORPG(大型多人線上角色扮演遊戲): 大量玩家同時存在於同一個持續世界的 RPG.
+- Dungeon Crawler(地下城探索遊戲): 玩家逐房探索地城, 戰鬥並收集戰利品的遊戲.
+- Hack and Slash(砍殺遊戲): 以大量近戰砍殺敵人為主要樂趣的遊戲.
+- Roguelike(類 Rogue 遊戲): 具有隨機關卡和永久死亡的遊戲, 每次遊玩都重新開始.
+- Roguelite(輕度 Rogue 遊戲): 保留隨機關卡, 但死亡後可以保留部分成長的遊戲.
+- Metroidvania(類銀河戰士惡魔城): 地圖互相連通, 玩家取得新能力後才能進入新區域的遊戲.
+- Soulslike(類魂遊戲): 以高難度, 精力管理和學習敵人招式為特色的動作遊戲.
+- Platformer(平台遊戲): 以跳躍和移動通過平台關卡的遊戲.
+- First-Person Shooter, FPS(第一人稱射擊遊戲): 以角色眼睛的視角進行射擊的遊戲.
+- Third-Person Shooter, TPS(第三人稱射擊遊戲): 攝影機位於角色後方的射擊遊戲.
+- Shoot 'Em Up, STG(捲軸射擊遊戲): 玩家在捲動畫面中擊落大量敵人的遊戲.
+- Bullet Hell(彈幕遊戲): 畫面充滿密集子彈, 玩家以精準閃避為主的射擊遊戲.
+- Bullet Heaven, Survivors-like(類倖存者遊戲): 角色自動攻擊, 玩家負責走位和選擇升級的遊戲.
+- Beat 'Em Up(清版動作遊戲): 玩家以近戰擊倒一波波敵人並向前推進的遊戲.
+- Fighting Game(格鬥遊戲): 兩名角色對戰, 重視招式, 距離和影格資料的遊戲.
+- Real-Time Strategy, RTS(即時戰略遊戲): 玩家即時採集資源, 建造基地並指揮部隊的遊戲.
+- Turn-Based Strategy, TBS(回合制策略遊戲): 玩家輪流下達策略指令的遊戲.
+- 4X(4X 策略遊戲): 以探索, 擴張, 開發和征服為核心的大型策略遊戲.
+- MOBA(多人線上戰鬥競技場): 兩隊玩家各控制一名英雄, 並以摧毀對方基地為目標的遊戲.
+- Tower Defense(塔防遊戲): 玩家放置防禦塔來阻止敵人抵達終點的遊戲.
+- Battle Royale(大逃殺遊戲): 大量玩家在縮小的區域中對戰, 最後存活者獲勝的遊戲.
+- Extraction Shooter(撤離射擊遊戲): 玩家搜刮物資後必須成功撤離才能保留戰利品的射擊遊戲.
+- Survival Game(生存遊戲): 玩家管理飢餓, 資源和環境威脅以求生存的遊戲.
+- Survival Horror(生存恐怖遊戲): 以有限資源和恐懼氣氛為核心的遊戲.
+- Sandbox Game(沙盒遊戲): 提供工具和自由度, 由玩家自行創造目標的遊戲.
+- Open World(開放世界): 玩家可以自由探索大型連續地圖的遊戲結構.
+- Simulation Game(模擬遊戲): 模擬真實或虛構系統運作的遊戲.
+- Immersive Sim(沉浸式模擬遊戲): 用互相影響的系統讓玩家以多種方式解決問題的遊戲.
+- Puzzle Game(益智遊戲): 以邏輯和解謎為核心的遊戲.
+- Point-and-Click Adventure(點擊式冒險遊戲): 玩家點擊場景物件來推進劇情和解謎的遊戲.
+- Visual Novel(視覺小說): 以文字, 立繪和選項呈現故事的遊戲.
+- Walking Simulator(步行模擬遊戲): 以移動和環境敘事為主, 幾乎沒有戰鬥的遊戲.
+- Rhythm Game(節奏遊戲): 玩家依照音樂節拍輸入指令的遊戲.
+- Racing Game(競速遊戲): 以駕駛載具競賽為核心的遊戲.
+- Stealth Game(潛行遊戲): 以避開敵人偵測為核心的遊戲.
+- Deckbuilder(牌組構築遊戲): 玩家在遊玩過程中逐步組成自己牌組的遊戲.
+- Auto Battler(自走棋): 玩家布置單位後, 由單位自動戰鬥的遊戲.
+- Idle Game(放置遊戲): 不需要持續操作, 數值也會自動成長的遊戲.
+- Party Game(派對遊戲): 適合多人同樂, 規則簡單的遊戲.
+- Casual Game(休閒遊戲): 容易上手, 單次遊玩時間短的遊戲.
+- Hyper-Casual Game(超休閒遊戲): 規則極簡, 幾秒就能上手, 常以廣告獲利的手機遊戲.
+- Serious Game(嚴肅遊戲): 以教育, 訓練或醫療等非娛樂用途為主要目的的遊戲.
+
+## 2. 遊戲設計與企劃
+
+- Game Design Document, GDD(遊戲設計文件): 記錄遊戲規則, 系統, 內容和目標的核心企劃文件.
+- Technical Design Document, TDD(技術設計文件): 說明系統架構, 資料結構, 效能預算和技術選擇的文件.
+- One-Pager(一頁企劃書): 用一頁說明遊戲概念, 賣點和目標客群的文件.
+- Pitch(提案): 向團隊, 發行商或投資人介紹遊戲概念的簡報.
+- High Concept(高概念): 用一兩句話就能說清楚的遊戲核心賣點.
+- Design Pillars(設計支柱): 三到五個核心原則, 所有設計決策都必須符合.
+- Unique Selling Point, USP(獨特賣點): 讓遊戲與競品不同的特色.
+- Core Loop, Core Gameplay Loop(核心循環): 玩家反覆執行的主要行為, 例如戰鬥, 獲得獎勵, 升級.
+- Meta Game(後設遊戲): 核心玩法以外的長期系統, 例如帳號成長, 收藏和基地建設.
+- Game Mechanic(遊戲機制): 玩家可以使用或會遇到的規則和互動方式.
+- Core Mechanic(核心機制): 遊戲中最常使用, 也最重要的機制.
+- MDA Framework(MDA 框架): 以機制, 動態和美學三個層次分析遊戲的理論.
+- Game Dynamics(遊戲動態): 玩家操作機制時產生的行為和互動, 是 MDA 框架的第二個層次.
+- Game Aesthetics(遊戲美學體驗): 遊戲帶給玩家的情感和感官體驗, 是 MDA 框架的第三個層次.
+- Game System(遊戲系統): 一組互相關聯的規則, 例如戰鬥系統或背包系統.
+- Systemic Design(系統化設計): 讓多個系統以一致規則互動, 而非逐一編寫特例的設計方式.
+- Emergent Gameplay(湧現式玩法): 簡單規則互相作用後, 產生設計者未直接安排的玩法.
+- Prototype(原型): 用來快速驗證玩法是否有趣的簡單版本.
+- Proof of Concept, PoC(概念驗證): 只驗證單一技術或玩法是否可行的簡單實作.
+- Paper Prototype(紙上原型): 用紙, 卡片或骰子測試規則的原型.
+- Vertical Slice(垂直切片): 一小段達到最終品質, 並包含各系統的可玩內容.
+- Minimum Viable Product, MVP(最小可行產品): 只包含必要功能, 可供使用者驗證的版本.
+- Scope(範圍): 專案要製作的功能和內容總量.
+- Feature Creep, Scope Creep(功能蔓延): 開發中不斷加入新功能, 造成範圍失控.
+- Iteration(迭代): 重複進行製作, 測試和修改的過程.
+- Playtest(遊玩測試): 讓人實際遊玩並觀察, 以取得設計回饋.
+- Balancing(平衡調整): 調整數值和規則, 讓各選項維持合理強度.
+- Difficulty Curve(難度曲線): 遊戲難度隨進度變化的走勢.
+- Dynamic Difficulty Adjustment, DDA(動態難度調整): 依照玩家表現自動調整難度的系統.
+- Learning Curve(學習曲線): 玩家掌握遊戲所需時間和努力的走勢.
+- Skill Floor(技術下限): 能夠有效使用某角色或系統的最低技術需求.
+- Skill Ceiling(技術上限): 玩家透過練習可以達到的最高技術表現.
+- Risk and Reward(風險與報酬): 玩家承擔較高風險時, 給予較高回報的設計原則.
+- Meaningful Choice(有意義的選擇): 選項會帶來不同結果, 且玩家能理解取捨的設計.
+- Trade-off(取捨): 得到某項優勢時, 必須放棄另一項優勢.
+- Player Agency(玩家主導權): 玩家的決定能真正影響遊戲結果的程度.
+- Affordance(預設用途): 物件外觀自然傳達的使用方式, 例如把手暗示可以拉開.
+- Signifier(指示符號): 明確告訴玩家可以在哪裡互動的線索.
+- Onboarding(新手引導): 讓新玩家理解操作和目標的整體流程.
+- First-Time User Experience, FTUE(首次使用體驗): 玩家第一次開啟遊戲後, 前幾分鐘的整體體驗.
+- Tutorial(教學關卡): 教導玩家操作和規則的內容.
+- Win Condition(勝利條件): 玩家必須達成才能獲勝的條件.
+- Fail State(失敗狀態): 玩家失敗時進入的狀態, 例如死亡或任務失敗.
+- Game Over(遊戲結束): 本次遊玩結束, 玩家必須重新開始或讀取進度.
+- Attract Mode(展示模式): 沒有人操作時, 遊戲自動播放示範來吸引玩家的模式. 源自街機.
+- Easter Egg(彩蛋): 開發者藏在遊戲中的驚喜內容.
+- Postmortem(專案檢討): 專案完成後, 整理成功與失敗經驗的報告.
+- Ludology(遊戲學): 研究遊戲規則, 玩法和文化的學科.
+
+## 3. 玩法機制與戰鬥
+
+- Hit Points, HP(生命值): 角色在死亡前可以承受的傷害量.
+- Mana Points, MP(魔力值): 施放技能時消耗的資源.
+- Stamina(精力值): 執行攻擊, 閃避或衝刺時消耗並自動恢復的資源.
+- Damage Per Second, DPS(每秒傷害): 每秒造成的平均傷害. 也可以指輸出型角色.
+- Time To Kill, TTK(擊殺所需時間): 從第一次命中到擊殺目標所需的時間.
+- Area of Effect, AoE(範圍效果): 影響一個區域內所有目標的攻擊或技能.
+- Damage over Time, DoT(持續傷害): 在一段時間內逐次造成傷害的效果, 例如中毒.
+- Critical Hit(爆擊): 以一定機率造成額外傷害的攻擊.
+- Cooldown, CD(冷卻時間): 技能使用後, 必須等待才能再次使用的時間.
+- Buff(增益效果): 暫時提升角色能力的效果.
+- Debuff(減益效果): 暫時降低角色能力的效果.
+- Status Effect(狀態效果): 附加在角色上的特殊狀態, 例如燃燒, 冰凍或暈眩.
+- Crowd Control, CC(群體控制): 限制敵人行動的能力, 例如暈眩, 減速和擊飛.
+- Combo(連段): 依序命中且銜接流暢的一連串攻擊.
+- Finisher(終結技): 連段最後一擊, 或用來處決敵人的強力招式.
+- Animation Canceling(動作取消): 用另一個動作中斷目前動作, 以縮短硬直的技巧.
+- Startup Frames, Wind-up(起手影格): 攻擊按下後, 到產生判定前的準備時間.
+- Active Frames(判定影格): 攻擊判定有效, 可以命中目標的時間.
+- Recovery Frames(收招影格): 攻擊判定結束後, 到角色能再次行動的時間.
+- Hitstun(受擊硬直): 角色被命中後無法行動的時間.
+- Blockstun(防禦硬直): 角色防禦攻擊後無法行動的時間.
+- Stagger(失衡): 角色累積足夠衝擊後, 進入短暫無法行動的狀態.
+- Flinch(受擊畏縮): 角色受傷時短暫中斷動作的反應.
+- Poise(強韌度): 角色抵抗失衡和受擊中斷的能力.
+- Posture(架勢值): 角色承受攻擊或格擋時變化的數值. 達到界限時, 角色會失去防禦並露出破綻.
+- Super Armor(霸體): 角色受到攻擊時仍會受傷, 但動作不會被中斷的狀態.
+- Invincibility Frames, i-frames(無敵影格): 角色在某些動作中不會受到傷害的時間.
+- Dodge Roll(翻滾閃避): 角色快速翻滾以躲開攻擊的動作, 通常包含無敵影格.
+- Dash(衝刺): 角色在短時間內快速移動一段距離.
+- Block, Guard(格擋): 用武器或盾牌減少或抵銷傷害.
+- Parry(招架): 在精準時機抵擋攻擊, 並製造反擊機會.
+- Guard Break(破防): 打破對手防禦狀態的攻擊.
+- Backstab(背刺): 從敵人背後攻擊, 並造成額外傷害.
+- Telegraph(攻擊預兆): 敵人攻擊前給玩家的明顯提示, 例如舉刀或地面紅圈.
+- Knockback(擊退): 命中後把目標推離攻擊者的效果.
+- Launcher(擊飛技): 把目標打到空中, 以便接續空中連段的招式.
+- Hitbox(攻擊判定框): 攻擊會造成傷害的範圍.
+- Hurtbox(受擊判定框): 角色會受到傷害的範圍.
+- Pushbox(推擠判定框): 防止角色互相重疊, 並把角色推開的範圍.
+- Hitscan(即時命中): 開火瞬間以射線判定命中, 不模擬飛行時間的攻擊.
+- Projectile(投射物): 會在場景中飛行一段時間的攻擊物件, 例如箭矢和火球.
+- Homing(自動追蹤): 投射物會主動朝目標轉向的特性.
+- Lock-on(鎖定目標): 讓攝影機和攻擊持續對準同一個目標的功能.
+- Aim Assist(瞄準輔助): 協助玩家對準目標的系統, 常用於手把操作.
+- Aggro(仇恨值): 決定敵人優先攻擊哪個目標的數值或狀態.
+- Kiting(放風箏): 一邊移動保持距離, 一邊攻擊追擊的敵人.
+- Friendly Fire(友軍傷害): 攻擊可以傷害隊友的規則.
+- Perma-death(永久死亡): 角色死亡後無法復活, 必須重新開始的規則.
+- Run(單局流程): 從開始遊戲到死亡或通關的一次完整遊玩過程.
+- Respawn(重生): 角色死亡後在指定位置再次出現.
+- Boss Fight(頭目戰): 玩家面對強大敵人的特殊戰鬥, 通常有多個階段和血條.
+- Boss Phase(頭目階段): 頭目血量下降後改變招式或行為的段落.
+- Mini-Boss, Elite(小頭目): 強度介於一般敵人和頭目之間的敵人.
+- Mob, Trash Mob(小怪): 數量較多且強度較低的一般敵人.
+- Adds(增援小怪): 在頭目戰中額外出現的敵人.
+- Enemy Wave(敵人波次): 分批出現的一組敵人.
+- Loot(戰利品): 擊敗敵人或開啟寶箱後獲得的物品.
+- Pickup(拾取物): 角色接觸後即可取得的物品, 例如金幣和藥水.
+- Pickup Magnet, Loot Magnet(拾取吸附): 把附近掉落物自動拉向角色的機制.
+- Consumable(消耗品): 使用後會消失的物品.
+- Power-up(強化道具): 取得後暫時或永久提升能力的道具.
+- Crafting(製作系統): 用材料合成物品或裝備的系統.
+- Inventory(背包系統): 管理玩家持有物品的系統.
+- Skill Tree(技能樹): 以樹狀結構呈現, 需要依序解鎖的技能系統.
+- Build(配裝流派): 玩家對技能, 裝備和屬性的整體搭配.
+- Synergy(協同效果): 多個能力搭配後, 效果大於單獨使用總和.
+- Quick Time Event, QTE(快速反應事件): 玩家必須在短時間內按下指定按鍵的事件.
+- Rock-Paper-Scissors(相剋機制): 選項之間互相克制的平衡結構.
+
+## 4. 手感與回饋
+
+- Game Feel(遊戲手感): 玩家操作時感受到的即時, 流暢和有力的整體感覺.
+- Juice(打擊感點綴): 用動畫, 音效, 粒子和震動放大動作回饋的做法.
+- Hit Stop, Hit-pause(命中停頓): 命中瞬間短暫凍結動作, 讓打擊更有重量.
+- Screen Shake, Camera Shake(螢幕震動): 短暫晃動攝影機, 用來強調衝擊.
+- Trauma-Based Shake(創傷值震動): 以累積並衰減的數值控制震動強度的做法.
+- Hit Flash(受擊閃白): 命中時讓目標短暫變成白色或亮色.
+- Hit Reaction(受擊反應): 角色被命中時播放的動作或位移.
+- Input Lag(輸入延遲): 從按下按鍵到畫面出現反應的時間.
+- Input Buffering(輸入緩衝): 暫存玩家提早按下的指令, 並在可以執行時立即執行.
+- Coyote Time(土狼時間): 角色離開平台後, 仍可在短時間內跳躍的寬容機制.
+- Jump Buffering(跳躍緩衝): 角色落地前按下跳躍, 落地後會自動執行的機制.
+- Variable Jump Height(可變跳躍高度): 按住跳躍鍵的時間決定跳躍高度的機制.
+- Corner Correction(邊角修正): 角色擦到平台邊角時, 自動微調位置以避免卡住.
+- Anticipation(預備動作): 主要動作之前的反向準備, 讓玩家預期接下來的動作.
+- Follow-Through(跟隨動作): 主要動作結束後, 身體或配件繼續移動的表現.
+- Squash and Stretch(擠壓與拉伸): 用形變表現速度, 重量和彈性.
+- Easing(緩動): 讓數值變化有加速或減速, 避免等速移動的生硬感.
+- Overshoot(過衝): 動作先超過目標位置, 再返回目標位置的表現.
+- Tween(補間): 在一段時間內, 把數值從起點平滑變化到終點.
+- Rumble, Haptic Feedback(震動回饋): 用手把或裝置的震動傳達觸覺資訊.
+- Slow Motion, Bullet Time(慢動作): 暫時降低遊戲時間速度, 用來強調關鍵瞬間.
+- Damage Numbers(傷害數字): 命中時跳出的傷害數值.
+- Feedback Loop(回饋循環): 系統輸出再影響輸入的循環. 也可以指玩家行動與遊戲回應的循環.
+- Kill Confirmation(擊殺確認): 用聲音, 圖示或特效告知玩家已擊殺目標.
+- Corpse Persistence(屍體殘留): 敵人死亡後, 殘骸在地面保留一段時間的設計.
+- Audio-Visual Sync(視聽同步): 讓聲音和畫面事件在同一時間發生的處理.
+- Responsiveness(反應靈敏度): 遊戲對輸入做出反應的速度和可靠程度.
+- Weight(重量感): 動作, 音效和停頓共同傳達的物體重量.
+- Readability(可讀性): 玩家能快速看懂畫面資訊的程度.
+- Snappiness(俐落感): 動作開始和停止都快速明確的感覺.
+
+## 5. 關卡設計與世界建構
+
+- Level Design(關卡設計): 規劃空間, 敵人, 道具和節奏的工作.
+- Blockout, Greybox, Graybox(灰盒關卡): 用簡單幾何形狀搭建關卡, 以測試比例和動線.
+- Whiteboxing(白盒製作): 與灰盒相同, 在加入美術前驗證關卡玩法的步驟.
+- Level Flow(關卡動線): 玩家在關卡中移動的路線和順暢程度.
+- Pacing(節奏): 緊張與放鬆段落的安排.
+- Critical Path(主要路徑): 玩家完成關卡必須經過的路線.
+- Golden Path(黃金路徑): 設計者預期玩家採取的理想路線.
+- Gating(進度管制): 用能力, 鑰匙或等級限制玩家前進的設計.
+- Lock and Key(鎖與鑰匙): 玩家必須先取得某物, 才能通過某個障礙的設計.
+- Backtracking(折返): 玩家回到先前去過的區域.
+- Shortcut(捷徑): 解鎖後能縮短往返距離的通道.
+- Level Loop(環形動線): 讓路線繞回先前區域的配置, 可以減少折返.
+- Hub(中樞區域): 連接多個關卡或區域的中心地點.
+- Checkpoint(檢查點): 玩家死亡後可以重新開始的位置.
+- Save Point(存檔點): 玩家可以儲存進度的位置.
+- Spawn Point(生成點): 角色或物件出現的位置.
+- Chokepoint(咽喉點): 迫使玩家或敵人通過的狹窄位置.
+- Cover(掩體): 可以阻擋攻擊的場景物件.
+- Arena(競技場區域): 為戰鬥設計的封閉或半封閉空間.
+- Encounter Design(遭遇設計): 規劃敵人種類, 數量, 位置和出現時機.
+- Spawn Budget(生成預算): 為房間或波次設定點數上限, 再用點數選擇敵人組合的方法.
+- Landmark(地標): 明顯且容易辨識, 協助玩家定位的物件.
+- Leading Lines(引導線): 用線條, 光線或道路把視線帶往目標.
+- Breadcrumbing(麵包屑引導): 用一連串小獎勵或線索引導玩家前進.
+- Signposting(路標提示): 用視覺或聲音提示玩家下一步方向.
+- Vista(遠景觀景點): 讓玩家看到遠方目標或壯觀景色的位置.
+- Line of Sight, LOS(視線): 兩點之間沒有遮擋的直線. 用於設計和敵人偵測.
+- Sightline(視線走廊): 關卡中刻意保留的可視方向, 讓玩家看見目標或路線.
+- Vantage Point(制高點): 視野良好且有戰術優勢的位置.
+- Verticality(垂直性): 關卡利用高低差創造玩法的程度.
+- Environmental Hazard(環境危害): 會傷害角色的場景元素, 例如尖刺, 岩漿和毒氣.
+- Trap(陷阱): 滿足條件時啟動, 並傷害或阻礙角色的裝置.
+- Pressure Plate(壓力板): 角色或物件踩上後觸發事件的地板機關.
+- Destructible(可破壞物件): 玩家可以打破的場景物件, 例如木桶和木箱.
+- Interactable(可互動物件): 玩家可以操作的場景物件, 例如門, 拉桿和寶箱.
+- Secret Room(隱藏房間): 需要探索才能發現的區域.
+- Trigger Volume(觸發區域): 角色進入後會啟動事件的隱形空間.
+- Tileset(圖塊集): 可以重複拼接成地圖的一組圖塊或模組.
+- Tilemap(圖塊地圖): 以格狀排列圖塊構成的地圖.
+- Modular Kit(模組化套件): 可以自由組合成場景的一組標準尺寸模型.
+- Set Dressing(場景布置): 加入裝飾物件, 讓場景更真實且有故事感.
+- Prop(場景道具): 場景中的獨立物件, 例如桌椅, 火把和桶子.
+- Skybox(天空盒): 包圍場景的背景影像, 用來表現天空和遠景.
+- Biome(生態區): 具有一致地形, 植物, 生物和氣候的區域.
+- Heightmap(高度圖): 用灰階數值記錄地形高度的影像.
+- Level Streaming(關卡串流): 依照玩家位置動態載入或釋放部分關卡.
+- Kill Z(墜落死亡區): 角色掉到指定高度以下時, 直接死亡或重生的界線.
+- Playable Area(可遊玩區域): 玩家可以到達的空間範圍.
+- Invisible Wall(空氣牆): 看不見但會阻擋角色的邊界.
+- Ramp-up(強度遞增): 難度, 敵人數量或壓力逐步增加的安排.
+
+## 6. 數值與經濟系統
+
+- Game Economy(遊戲經濟): 資源在遊戲中產生, 流通和消耗的整體系統.
+- Source(資源產出點): 讓資源進入經濟系統的來源, 又稱 Faucet.
+- Sink(資源消耗點): 讓資源離開經濟系統的機制, 例如修理費.
+- Soft Currency(軟貨幣): 透過遊玩就能大量取得的貨幣.
+- Hard Currency(硬貨幣): 稀有, 且通常需要付費購買的貨幣.
+- Inflation(通貨膨脹): 貨幣過多, 造成價值下降的現象.
+- Drop Rate(掉落率): 物品掉落的機率.
+- Loot Table(掉落表): 定義可能掉落的物品和各自機率的資料表.
+- Weighted Random(加權隨機): 依照權重決定各選項出現機率的隨機方式.
+- Pseudo-Random Distribution, PRD(偽隨機分布): 連續未觸發時逐步提高機率, 以減少極端運氣的做法.
+- Pity System(保底機制): 抽取一定次數後, 保證獲得稀有物品的機制.
+- Random Number Generator, RNG(亂數產生器): 產生隨機數值的演算法. 玩家也用來指運氣成分.
+- Experience Points, XP(經驗值): 累積後可以提升等級的數值.
+- Level Up(升級): 角色等級提升並變強.
+- XP Curve(經驗曲線): 各等級所需經驗值的成長走勢.
+- Power Curve(強度曲線): 玩家能力隨時間成長的走勢.
+- Power Creep(強度膨脹): 新內容越來越強, 使舊內容失去價值的現象.
+- Progression System(成長系統): 讓玩家逐步取得能力, 內容或地位的系統.
+- Meta Progression(永久成長): 跨越多次遊玩仍會保留的成長.
+- Stat(屬性數值): 描述角色能力的數字, 例如力量和敏捷.
+- Base Stat(基礎屬性): 加上裝備和效果之前的原始數值.
+- Modifier(修正值): 對基礎數值進行加減或倍乘的項目.
+- Multiplier(倍率): 以乘法方式影響結果的數值.
+- Additive vs. Multiplicative Stacking(加法與乘法疊加): 多個加成以相加或相乘計算的差別.
+- Diminishing Returns(報酬遞減): 持續投入同一項目時, 每單位收益逐漸降低.
+- Soft Cap(軟上限): 超過後收益大幅下降的數值點.
+- Hard Cap(硬上限): 無法超過的最大數值.
+- Damage Formula(傷害公式): 用攻擊, 防禦和修正值計算最終傷害的公式.
+- Effective HP, EHP(有效生命值): 將防禦和減傷計入後的實際生存能力.
+- Rarity Tier(稀有度階級): 用等級或顏色區分物品稀有程度的分類.
+- Grinding(刷資源): 重複相同行為以累積資源或經驗.
+- Resource Management(資源管理): 分配有限資源以達成目標的玩法.
+- Snowball Effect(滾雪球效應): 領先者因優勢獲得更多優勢的正回饋現象.
+- Rubber Banding(橡皮筋機制): 協助落後者並限制領先者的平衡機制. 網路領域中則指角色位置被拉回.
+- Data Table(資料表): 以表格管理遊戲數值, 方便企劃調整的資料格式.
+- Tuning(數值微調): 反覆修改參數, 以達到理想遊玩感受.
+- Expected Value(期望值): 隨機結果依機率加權後的平均值.
+- Monte Carlo Simulation(蒙地卡羅模擬): 大量重複隨機模擬, 用來估算數值平衡結果的方法.
+
+## 7. 敘事與劇本
+
+- Narrative Design(敘事設計): 將故事與玩法結合的設計工作.
+- Environmental Storytelling(環境敘事): 用場景物件和布置傳達故事, 而不直接說明.
+- Lore(背景設定): 世界的歷史, 文化, 神話和規則.
+- Worldbuilding(世界觀建構): 建立虛構世界的地理, 社會, 歷史和規則.
+- Backstory(背景故事): 主要劇情開始之前, 角色或世界發生過的事.
+- Plot(情節): 事件依因果關係排列的順序.
+- Three-Act Structure(三幕劇結構): 將故事分成鋪陳, 衝突和解決三個段落的架構.
+- Hero's Journey(英雄旅程): 主角離開日常, 接受考驗並帶著改變歸來的故事模型.
+- Character Arc(角色弧線): 角色在故事中產生的內在變化.
+- Protagonist(主角): 推動故事的主要角色.
+- Antagonist(反派): 與主角目標衝突的角色或力量.
+- Non-Player Character, NPC(非玩家角色): 由遊戲控制, 不由玩家操作的角色.
+- Player Character, PC(玩家角色): 由玩家操作的角色.
+- Branching Narrative(分支敘事): 劇情依照玩家選擇走向不同路線.
+- Dialogue Tree(對話樹): 以節點和選項組成的分支對話結構.
+- Bark(情境短語): NPC 在特定情境下自動說出的短句, 例如發現敵人時的喊話.
+- Cutscene(過場動畫): 以演出推進劇情, 玩家通常無法操作的片段.
+- In-Game Cinematic(即時演算過場): 由遊戲引擎即時算繪的過場演出.
+- Pre-Rendered Cutscene(預先算繪過場): 事先輸出成影片再播放的過場動畫.
+- Flashback(倒敘): 回到過去事件的敘事段落.
+- Foreshadowing(伏筆): 提前安排線索, 暗示後續劇情.
+- MacGuffin(麥高芬): 推動角色行動, 但本身內容不重要的目標物.
+- Ludonarrative Dissonance(遊戲敘事失調): 玩法行為與故事內容互相矛盾的現象.
+- Quest(任務): 帶有目標和獎勵的活動.
+- Main Quest(主線任務): 推動主要劇情的任務.
+- Side Quest(支線任務): 與主要劇情無直接關係的選擇性任務.
+- Fetch Quest(跑腿任務): 要求玩家取得物品並交付的任務.
+- Multiple Endings(多重結局): 依照玩家行為產生不同結局的設計.
+- Codex(遊戲百科): 收錄世界設定, 角色和怪物資訊的遊戲內資料庫.
+- Flavor Text(風味文字): 不影響規則, 只用來增加氣氛的描述文字.
+- Voice Over, VO(配音): 由配音員錄製的角色台詞或旁白.
+- Storyboard(分鏡腳本): 用連續圖像規劃鏡頭和演出順序的草圖.
+
+## 8. 玩家心理與體驗
+
+- Flow State(心流): 挑戰與能力平衡時, 玩家完全專注的狀態.
+- Immersion(沉浸感): 玩家感覺自己身處遊戲世界的程度.
+- Suspension of Disbelief(懸置懷疑): 玩家願意暫時接受虛構內容的心理狀態.
+- Magic Circle(魔法圈): 玩家進入遊戲後, 接受特殊規則的心理空間.
+- Bartle Taxonomy(巴圖玩家分類): 將玩家分為成就者, 探索者, 社交者和殺手的理論.
+- Intrinsic Motivation(內在動機): 因活動本身有趣而產生的動機.
+- Extrinsic Motivation(外在動機): 因獎勵或外部壓力而產生的動機.
+- Self-Determination Theory(自我決定理論): 以自主, 勝任和關聯三種需求解釋動機的理論.
+- Reward Schedule(獎勵排程): 規劃獎勵出現時機和頻率的方式.
+- Variable Ratio Reinforcement(變動比率增強): 獎勵在不固定次數後出現, 因此容易形成持續行為.
+- Skinner Box(史金納箱): 用獎勵制約行為的實驗裝置. 常用來批評重複刷獎勵的設計.
+- Loss Aversion(損失規避): 人對損失的感受比同等獲得更強烈的傾向.
+- Fear of Missing Out, FOMO(錯失恐懼): 擔心錯過限時內容而產生的焦慮.
+- Sunk Cost Fallacy(沉沒成本謬誤): 因已投入時間或金錢而不願停止的傾向.
+- Cognitive Load(認知負荷): 玩家同時需要處理的資訊量.
+- Choice Paralysis(選擇癱瘓): 選項過多, 造成難以決定的現象.
+- Decision Fatigue(決策疲勞): 連續做決定後, 判斷品質下降的現象.
+- Mastery(精通): 玩家透過練習掌握技巧的過程和滿足感.
+- Player Fantasy(玩家幻想): 遊戲讓玩家體驗的理想身分或情境.
+- Power Fantasy(力量幻想): 讓玩家感到自己非常強大的體驗.
+- Tension and Release(緊張與釋放): 先建立壓力再給予舒緩的情緒安排.
+- Frustration(挫折感): 目標受阻時產生的負面感受.
+- Replayability(重玩價值): 遊戲吸引玩家重複遊玩的程度.
+- Dark Pattern(暗黑模式): 刻意誤導使用者做出不利決定的設計.
+- Uncanny Valley(恐怖谷): 角色非常接近真人但不完全相同時, 令人不適的現象.
+
+## 9. 遊戲程式架構
+
+- Game Engine(遊戲引擎): 提供算繪, 物理, 音訊和工具等功能的遊戲開發軟體.
+- Game Loop(遊戲迴圈): 持續處理輸入, 更新狀態和算繪畫面的主要迴圈.
+- Tick(邏輯更新週期): 遊戲邏輯執行一次更新的單位.
+- Frame(影格): 畫面更新一次所產生的單一影像.
+- Delta Time(影格間隔時間): 前後兩個影格之間經過的時間, 用來讓移動速度不受更新率影響.
+- Fixed Timestep(固定時間步長): 每次更新都使用相同時間長度的方式, 常用於物理.
+- Variable Timestep(可變時間步長): 每次更新使用實際經過時間的方式.
+- Accumulator(時間累加器): 累積影格時間, 用來決定執行幾次固定更新的變數.
+- Spiral of Death(死亡螺旋): 更新耗時超過固定步長, 使待處理更新越積越多的問題.
+- Time Scale(時間倍率): 控制遊戲時間快慢的係數, 可用於暫停和慢動作.
+- Entity(實體): 遊戲世界中的獨立物件, 例如角色, 子彈或門.
+- Component(元件): 附加在實體上的資料或功能單位.
+- Entity Component System, ECS(實體元件系統): 把實體, 資料元件和邏輯系統分離的架構.
+- Data-Oriented Design, DOD(資料導向設計): 以資料配置和存取效率為優先的程式設計方式.
+- Scene Graph(場景圖): 以父子階層管理物件變換的樹狀結構.
+- Scene Management(場景管理): 載入, 切換和釋放遊戲場景的流程.
+- Game State(遊戲狀態): 某一時刻描述遊戲的全部資料.
+- State Management(狀態管理): 控制選單, 遊玩, 暫停和結束等狀態切換的方式.
+- Prefab(預製物件): 可以重複產生的物件範本.
+- Instantiate(實例化): 依照範本建立新的遊戲物件.
+- Spawner(生成器): 依照規則產生敵人或物件的程式.
+- Scripting(腳本撰寫): 用高階語言編寫遊戲邏輯的工作.
+- Visual Scripting(視覺化腳本): 以連接節點取代文字程式碼的邏輯編寫方式.
+- Blueprint(藍圖): Unreal Engine 的視覺化腳本系統.
+- Gameplay Programming(玩法程式設計): 實作角色操作, 戰鬥和互動規則的程式工作.
+- Event System(事件系統): 讓物件透過事件傳遞訊息的機制.
+- Message Bus, Event Bus(訊息匯流排): 集中傳送訊息, 讓系統之間不需要直接依賴的架構.
+- Input Mapping(輸入對應): 把實體按鍵對應到遊戲動作的設定.
+- Save System(存檔系統): 儲存和還原遊戲進度的系統.
+- Serialization(序列化): 把物件資料轉換成可儲存或傳輸格式的過程.
+- Deserialization(反序列化): 把儲存格式還原成物件資料的過程.
+- Hot Reload(熱重載): 不重新啟動遊戲就套用程式或資源修改的功能.
+- Data-Driven Design(資料驅動設計): 用外部資料控制遊戲行為, 而不寫死在程式碼中.
+- Hard-Coded(寫死): 將數值或規則直接寫在程式碼中的做法.
+- Layer(圖層): 用來分類物件的標籤, 可控制算繪或碰撞.
+- Update Order(更新順序): 各系統在同一影格中執行的先後次序.
+- Subsystem(子系統): 引擎中負責特定功能的獨立部分.
+- Replay System(重播系統): 記錄輸入或狀態, 並重現遊玩過程的系統.
+- Modding API(模組開發介面): 讓玩家擴充或修改遊戲的程式介面.
+
+## 10. 程式基礎與設計模式
+
+- Object-Oriented Programming, OOP(物件導向程式設計): 以物件封裝資料和行為的程式設計方式.
+- Composition over Inheritance(組合優於繼承): 優先組合小型元件, 而不建立深層繼承結構的原則.
+- Design Pattern(設計模式): 常見程式設計問題的可重複使用解法.
+- Singleton(單例模式): 保證類別只有一個實例, 並提供全域存取點的模式.
+- Observer Pattern(觀察者模式): 物件狀態改變時, 自動通知訂閱者的模式.
+- Command Pattern(命令模式): 把操作包裝成物件, 以便重播, 排隊或復原的模式.
+- State Pattern(狀態模式): 把不同狀態的行為分成獨立物件的模式.
+- Strategy Pattern(策略模式): 讓演算法可以在執行期間替換的模式.
+- Factory Pattern(工廠模式): 把物件建立過程集中管理的模式.
+- Flyweight Pattern(享元模式): 讓大量物件共享相同資料, 以節省記憶體的模式.
+- Object Pool(物件池): 預先建立並重複使用物件, 以減少配置成本的做法.
+- Service Locator(服務定位器): 透過集中登錄處取得系統服務的模式.
+- Dependency Injection(相依性注入): 由外部提供物件所需依賴的做法.
+- Coroutine(協程): 可以暫停並在之後繼續執行的函式.
+- Callback(回呼函式): 傳給其他程式, 並在特定時機被呼叫的函式.
+- Asynchronous(非同步): 不等待工作完成就先繼續執行的方式.
+- Thread(執行緒): 程式中可獨立排程的執行單位.
+- Multithreading(多執行緒): 同時使用多個執行緒處理工作的技術.
+- Job System(工作系統): 把任務拆成小單位, 並分配到多個執行緒的系統.
+- Race Condition(競爭條件): 結果取決於執行緒執行順序的錯誤.
+- Deadlock(死結): 多個執行緒互相等待資源, 造成全部停止的狀態.
+- Mutex(互斥鎖): 確保同一時間只有一個執行緒存取資源的機制.
+- Garbage Collection, GC(垃圾回收): 自動釋放不再使用之記憶體的機制.
+- Memory Leak(記憶體洩漏): 不再使用的記憶體沒有釋放, 造成用量持續增加的問題.
+- Stack(堆疊): 後進先出的資料結構. 也指存放函式呼叫資料的記憶體區.
+- Heap(堆積): 用於動態配置的記憶體區. 也指一種樹狀資料結構.
+- Queue(佇列): 先進先出的資料結構.
+- Priority Queue(優先佇列): 優先權最高的元素先取出的資料結構.
+- Hash Table(雜湊表): 用鍵值快速查找資料的結構.
+- Graph(圖): 由節點和邊組成的資料結構, 常用於尋路.
+- Ring Buffer(環形緩衝區): 首尾相接的固定大小緩衝區.
+- Big O Notation(大 O 符號): 描述演算法成本隨資料量成長的表示法.
+- Recursion(遞迴): 函式呼叫自己的做法.
+- Bitmask(位元遮罩): 用位元表示多個開關狀態的技巧.
+- Enumeration, Enum(列舉): 一組具名常數的型別.
+- Pointer(指標): 儲存記憶體位址的變數.
+- Null Reference(空參考): 沒有指向任何物件的參考, 存取時常造成錯誤.
+- Floating-Point Error(浮點數誤差): 浮點數無法精確表示數值而產生的誤差.
+- Refactoring(重構): 不改變外部行為, 並改善程式內部結構的工作.
+- Technical Debt(技術債): 為了求快而採用簡化做法, 造成日後的維護成本.
+- Spaghetti Code(義大利麵式程式碼): 結構混亂且難以維護的程式碼.
+- Boilerplate(樣板程式碼): 重複出現且變化很少的固定程式碼.
+- Software Development Kit, SDK(軟體開發套件): 開發特定平台或服務所需的工具和函式庫.
+- Application Programming Interface, API(應用程式介面): 程式之間互相呼叫的規範.
+- Library(函式庫): 可以重複使用的程式碼集合.
+- Middleware(中介軟體): 提供特定功能的第三方軟體, 例如音訊或物理系統.
+
+## 11. 數學與幾何
+
+- Vector(向量): 具有大小和方向的量, 用來表示位置差, 速度或力.
+- Scalar(純量): 只有大小, 沒有方向的數值.
+- Matrix(矩陣): 以列和行排列的數值, 用來表示平移, 旋轉和縮放.
+- Model-View-Projection Matrix, MVP Matrix(模型觀察投影矩陣): 把頂點從區域空間轉換到裁剪空間的組合矩陣.
+- Quaternion(四元數): 用四個數值表示 3D 旋轉的方法, 可避免萬向鎖.
+- Euler Angles(歐拉角): 用三個軸的角度表示旋轉的方法.
+- Gimbal Lock(萬向鎖): 歐拉角的兩個旋轉軸重疊, 造成失去一個自由度的現象.
+- Dot Product(點積): 兩個向量相乘得到純量的運算, 常用來判斷夾角和前後方向.
+- Cross Product(叉積): 兩個 3D 向量相乘, 得到同時垂直於兩者之向量的運算.
+- Normalization(正規化): 把向量長度變成 1, 並保留方向的運算.
+- Unit Vector(單位向量): 長度為 1 的向量.
+- Magnitude(向量長度): 向量的大小.
+- Linear Interpolation, Lerp(線性插值): 依照比例計算兩個值之間的中間值.
+- Interpolation(插值): 在已知數值之間計算中間數值的方法.
+- Spherical Linear Interpolation, Slerp(球面線性插值): 沿著球面以等角速度插值的方法, 常用於旋轉.
+- Smoothstep(平滑階梯函式): 在兩個界限間產生平滑 S 形過渡的函式.
+- Clamp(數值限制): 把數值限制在最小值與最大值之間.
+- Remap(範圍重新對應): 把數值從一個範圍換算到另一個範圍.
+- Exponential Decay(指數衰減): 以固定比例持續減少的變化, 常用於平滑跟隨.
+- Smooth Damping(平滑阻尼): 用類似阻尼彈簧的公式, 讓數值平順接近目標的方法.
+- Bezier Curve(貝茲曲線): 用控制點定義的平滑曲線.
+- Spline(樣條曲線): 由多段曲線平滑連接而成的曲線.
+- Catmull-Rom Spline(Catmull-Rom 樣條): 會通過每個內部控制點的樣條曲線.
+- World Space(世界空間): 以整個場景原點為基準的座標系.
+- Local Space, Object Space(區域空間): 以物件自身或父物件為基準的座標系.
+- View Space(觀察空間): 以攝影機為基準的座標系.
+- Clip Space(裁剪空間): 套用投影矩陣後, 用來裁剪幾何的座標系.
+- Screen Space(螢幕空間): 以螢幕像素或比例表示的座標系.
+- Tangent Space(切線空間): 以表面切線, 副切線和法線為軸的座標系.
+- Transform(變換): 物件的位置, 旋轉和縮放.
+- Pivot Point(軸心點): 物件旋轉和縮放的基準點.
+- Coordinate System(座標系統): 用軸和原點描述位置的規則.
+- Left-Handed vs. Right-Handed(左手與右手座標系): 兩種 Z 軸方向相反的座標系慣例.
+- Normal Vector(法線向量): 垂直於表面的向量, 用於光照和碰撞計算.
+- Bounding Box(邊界方塊): 完全包住物件的方塊.
+- Axis-Aligned Bounding Box, AABB(軸對齊邊界方塊): 各邊與座標軸平行的邊界方塊.
+- Oriented Bounding Box, OBB(有向邊界方塊): 會隨物件旋轉的邊界方塊.
+- Bounding Sphere(邊界球): 完全包住物件的球體.
+- Convex Hull(凸包): 包住一組點的最小凸形狀.
+- Signed Distance Field, SDF(有號距離場): 記錄每個位置到形狀表面距離, 並以正負區分內外的資料.
+- Manhattan Distance(曼哈頓距離): 各軸距離的總和, 常用於格狀地圖.
+- Euclidean Distance(歐幾里得距離): 兩點之間的直線距離.
+- Trigonometry(三角函數): 研究角度與邊長關係的數學, 常用於旋轉和波動.
+- Noise Function(雜訊函式): 產生連續或隨機外觀數值的函式.
+
+## 12. 物理與碰撞
+
+- Physics Engine(物理引擎): 模擬運動, 碰撞和力的軟體系統.
+- Rigid Body(剛體): 受力移動但不會變形的物體.
+- Soft Body(軟體): 受力後會變形的物體.
+- Kinematic Body(運動學物體): 由程式直接控制移動, 不受力影響的物體.
+- Static Body(靜態物體): 不會移動, 但可以與其他物體碰撞的物體.
+- Collider(碰撞體): 用來計算碰撞的形狀.
+- Mesh Collider(網格碰撞體): 直接使用模型網格的碰撞體, 精確但成本較高.
+- Capsule Collider(膠囊碰撞體): 兩端為半球的圓柱形碰撞體, 常用於角色.
+- Collision Detection(碰撞偵測): 判斷物體是否接觸或重疊的計算.
+- Collision Response, Collision Resolution(碰撞反應): 偵測到碰撞後, 分離物體並調整速度的處理.
+- Broad Phase(粗略階段): 快速排除不可能碰撞之物體的階段.
+- Narrow Phase(精確階段): 對可能碰撞的物體進行精確計算的階段.
+- Continuous Collision Detection, CCD(連續碰撞偵測): 檢查整段移動路徑, 避免高速物體穿透的技術.
+- Tunneling(穿隧): 高速物體在兩次更新之間直接穿過薄牆的錯誤.
+- Raycast(射線檢測): 從一點沿方向發射射線, 並尋找命中物體的查詢.
+- Shape Cast, Sphere Cast(形狀掃掠檢測): 讓形狀沿方向移動, 並檢查碰撞的查詢.
+- Overlap Test(重疊檢測): 檢查指定區域內有哪些物體的查詢.
+- Separating Axis Theorem, SAT(分離軸定理): 若存在一個軸能分開兩個凸形狀, 則兩者沒有碰撞的判斷方法.
+- GJK Algorithm(GJK 演算法): 計算兩個凸形狀距離並判斷重疊的演算法.
+- Penetration Depth(穿透深度): 兩個物體互相重疊的距離.
+- Collision Layer(碰撞圖層): 決定哪些類型的物體可以互相碰撞的設定.
+- Collision Mask(碰撞遮罩): 指定物體會與哪些碰撞圖層互動的位元設定.
+- Trigger, Sensor(觸發器): 只偵測進入和離開, 不產生阻擋的碰撞體.
+- Character Controller(角色控制器): 處理角色移動, 斜坡, 階梯和碰撞的元件.
+- Move and Slide, Wall Sliding(沿牆滑動): 角色撞牆後保留平行於牆面速度的移動方式.
+- Gravity(重力): 持續把物體向下拉的加速度.
+- Velocity(速度): 位置隨時間變化的方向和快慢.
+- Acceleration(加速度): 速度隨時間變化的量.
+- Mass(質量): 決定物體受力後加速難易度的數值.
+- Impulse(衝量): 瞬間改變物體動量的作用.
+- Torque(力矩): 使物體旋轉的作用.
+- Inertia(慣性): 物體維持原本運動狀態的特性.
+- Friction(摩擦力): 阻礙接觸表面相對滑動的力.
+- Restitution(恢復係數): 決定物體碰撞後反彈程度的數值.
+- Drag, Damping(阻尼): 讓速度隨時間降低的作用.
+- Terminal Velocity(終端速度): 物體下落時達到的最高速度.
+- Joint, Constraint(關節約束): 限制兩個物體相對移動或旋轉的連接.
+- Spring(彈簧): 依照偏離距離產生回復力的模型.
+- Verlet Integration(Verlet 積分): 用目前和前一個位置推算下一個位置的方法, 常用於繩索和布料.
+- Euler Integration(歐拉積分): 用速度乘以時間更新位置的簡單積分方法.
+- Ragdoll(布娃娃物理): 用連接的剛體模擬角色失去控制後的身體動作.
+- Cloth Simulation(布料模擬): 模擬衣服, 披風或旗幟的運動.
+- Fluid Simulation(流體模擬): 模擬水, 煙或火焰流動的計算.
+- Buoyancy(浮力): 液體向上推動物體的力.
+- Physics Sleep(物理休眠): 停止計算靜止物體, 以節省效能的機制.
+- Deterministic Physics(決定性物理): 相同輸入必定產生相同結果的物理模擬.
+
+## 13. 遊戲 AI 與尋路
+
+- Game AI(遊戲人工智慧): 控制 NPC 或自動角色做出決策的系統.
+- Finite State Machine, FSM(有限狀態機): 角色在有限個狀態之間依條件切換的模型.
+- Hierarchical State Machine, HSM(階層式狀態機): 狀態可以包含子狀態的狀態機.
+- Behavior Tree, BT(行為樹): 以樹狀節點組織條件和行動的決策結構.
+- Selector Node(選擇節點): 依序嘗試子節點, 直到其中一個成功的行為樹節點.
+- Sequence Node(序列節點): 依序執行子節點, 任一失敗就停止的行為樹節點.
+- Decorator Node(裝飾節點): 修改單一子節點結果或執行方式的行為樹節點.
+- Blackboard(黑板): 讓 AI 各部分共享資料的儲存區.
+- Utility AI(效用式 AI): 為每個行動計算分數, 並選擇分數最高者的方法.
+- Goal-Oriented Action Planning, GOAP(目標導向行動規劃): AI 自行組合行動步驟以達成目標的方法.
+- Hierarchical Task Network, HTN(階層式任務網路): 把高階任務逐步拆成具體行動的規劃方法.
+- Pathfinding(尋路): 在地圖上找出起點到終點可行路線的計算.
+- A* Algorithm(A* 演算法): 用實際成本加上預估成本尋找最短路徑的演算法.
+- Dijkstra's Algorithm(Dijkstra 演算法): 從起點向外擴張, 尋找最低成本路徑的演算法.
+- Breadth-First Search, BFS(廣度優先搜尋): 逐層搜尋相鄰節點的演算法.
+- Heuristic(啟發式函式): 估算目前位置到目標成本的函式.
+- Navigation Mesh, NavMesh(導航網格): 以多邊形標示角色可行走區域的資料.
+- Waypoint(路徑點): 角色移動時依序前往的位置.
+- Patrol Route(巡邏路線): 敵人未發現玩家時反覆移動的路線.
+- Flow Field(流場): 每個格子都記錄移動方向, 適合大量單位使用的尋路方法.
+- Path Smoothing(路徑平滑化): 移除多餘轉折, 讓路徑更自然的處理.
+- String Pulling, Funnel Algorithm(漏斗演算法): 在導航網格通道內計算最短折線路徑的方法.
+- Steering Behaviors(轉向行為): 用追逐, 逃離和避障等簡單力量產生移動的方法.
+- Seek and Flee(追逐與逃離): 朝目標移動或遠離目標的基本轉向行為.
+- Obstacle Avoidance(避障): 移動時自動繞開障礙物的行為.
+- Flocking, Boids(群聚行為): 以分離, 對齊和聚集規則模擬群體移動的方法.
+- Local Avoidance, RVO(區域迴避): 讓多個移動單位避免互相碰撞的方法.
+- Perception System(感知系統): 模擬 AI 視覺, 聽覺和其他感官的系統.
+- Vision Cone(視野錐): AI 可以看見目標的扇形或錐形範圍.
+- Alert State(警戒狀態): AI 察覺異常但尚未進入戰鬥的狀態.
+- Leash Range(追擊範圍): 敵人放棄追擊並返回原位的距離限制.
+- Attack Token(攻擊權杖): 限制同時攻擊玩家之敵人數量的機制.
+- AI Director(AI 導演): 依照玩家狀態調整敵人, 物資和節奏的系統.
+- Bot(電腦玩家): 由程式控制, 用來代替真人玩家的角色.
+- Autoplay(自動遊玩): 由 AI 代替玩家操作主角的功能.
+- Input Hand-over(操作權交接): 在 AI 自動操作和玩家手動操作之間切換控制權的機制.
+- Stuck Detection(卡住偵測): 判斷角色長時間沒有有效移動的機制.
+- Goal Oscillation, Thrashing(目標震盪): AI 在分數相近的目標之間反覆切換, 造成原地來回的問題.
+- Watchdog(看門狗機制): 監控系統是否停滯, 並在逾時後強制恢復或更換目標的機制.
+- Hysteresis(遲滯): 進入和離開狀態使用不同門檻, 以避免反覆切換.
+- Reaction Time(反應時間): AI 察覺事件後, 延遲一段時間才行動的設定.
+- Influence Map(影響力地圖): 以數值標示各區域威脅或控制程度的地圖.
+- Minimax(極小化極大演算法): 假設對手採取最佳行動的回合制決策演算法.
+- Monte Carlo Tree Search, MCTS(蒙地卡羅樹搜尋): 用隨機模擬評估行動的樹狀搜尋方法.
+- Machine Learning, ML(機器學習): 讓模型從資料中學習規則的技術.
+- Reinforcement Learning, RL(強化學習): 讓代理人透過獎勵和試錯學習策略的方法.
+
+## 14. 程序化生成
+
+- Procedural Content Generation, PCG(程序化內容生成): 用演算法自動產生關卡, 物件或故事的技術.
+- Seed(亂數種子): 決定亂數序列的初始值. 相同種子會產生相同結果.
+- Seeded Generator, Seeded PRNG(種子式產生器): 可用種子重現相同亂數序列的產生器.
+- Perlin Noise(柏林雜訊): 產生平滑連續變化的梯度雜訊.
+- Simplex Noise(單形雜訊): 改良自柏林雜訊, 在高維度成本較低的雜訊.
+- Worley Noise, Cellular Noise(細胞雜訊): 依照到隨機點的距離產生細胞狀圖案的雜訊.
+- Value Noise(數值雜訊): 對格點隨機值進行插值的雜訊.
+- Fractal Brownian Motion, fBm(分形布朗運動): 疊加多層不同頻率雜訊, 以產生細節的方法.
+- Octave(雜訊層級): 疊加雜訊時的其中一層. 在音樂中則指八度.
+- Domain Warping(定義域扭曲): 用雜訊偏移另一個雜訊座標, 以產生有機圖案的技巧.
+- Voronoi Diagram(沃羅諾伊圖): 依照最近的參考點劃分區域的圖形.
+- Delaunay Triangulation(德勞內三角剖分): 連接點以產生較均勻三角形的方法, 可用於連接房間.
+- Binary Space Partitioning, BSP(二元空間分割): 反覆把空間分成兩半的方法, 常用於產生地城房間.
+- Cellular Automata(細胞自動機): 依照鄰居狀態逐步更新格子的規則, 常用於產生洞穴.
+- Wave Function Collapse, WFC(波函數塌縮演算法): 依照相鄰限制逐步填入圖塊的生成演算法.
+- Drunkard's Walk, Random Walk(隨機漫步): 隨機移動並挖出通道的生成方法.
+- Minimum Spanning Tree, MST(最小生成樹): 用最低總成本連接所有節點的樹, 可保證房間互通.
+- Poisson Disk Sampling(卜瓦松圓盤取樣): 產生隨機分布, 且彼此維持最小距離之點的方法.
+- L-System(L 系統): 用字串替換規則產生植物等分支結構的方法.
+- Room Template(房間範本): 由人工設計, 供生成器隨機組合的房間.
+- Handcrafted Content(手工內容): 由設計師逐一製作, 而非自動產生的內容.
+- Marching Cubes(移動立方體演算法): 從體積資料產生三角網格表面的演算法.
+- Voxel(體素): 3D 空間中的方塊狀資料單位.
+- Shuffle Bag(洗牌袋): 先洗牌再依序抽出, 用來避免結果過度重複的隨機方法.
+- Reachability Check(可達性檢查): 驗證玩家能到達出口, 鑰匙和必要房間的檢查.
+
+## 15. 網路與多人連線
+
+- Client-Server Model(主從式架構): 用戶端連線到伺服器, 由伺服器處理共用狀態的架構.
+- Peer-to-Peer, P2P(點對點連線): 玩家裝置之間直接交換資料的架構.
+- Dedicated Server(專用伺服器): 只負責執行遊戲, 沒有本機玩家的伺服器.
+- Listen Server(玩家主機伺服器): 由其中一位玩家的遊戲同時擔任伺服器.
+- Host Migration(主機轉移): 原主機離線時, 由其他玩家接手主機的機制.
+- Authoritative Server(權威伺服器): 由伺服器決定最終遊戲結果, 用來降低作弊風險.
+- Latency(延遲): 資料從一端傳到另一端所需的時間.
+- Ping(連線延遲值): 訊號往返伺服器所需的時間, 通常以毫秒表示.
+- Jitter(抖動): 網路延遲不穩定的變動程度.
+- Packet(封包): 網路傳輸的資料單位.
+- Packet Loss(封包遺失): 封包沒有抵達目的地的現象.
+- Bandwidth(頻寬): 單位時間內可以傳輸的資料量.
+- Tick Rate(伺服器更新率): 伺服器每秒更新遊戲狀態的次數.
+- Client-Side Prediction(用戶端預測): 用戶端先顯示輸入結果, 不等待伺服器回應的技術.
+- Server Reconciliation(伺服器校正): 收到伺服器結果後, 修正用戶端預測誤差的方法.
+- Entity Interpolation(實體插值): 在已收到的狀態之間平滑顯示其他玩家位置的方法.
+- Extrapolation, Dead Reckoning(外推預測): 用過去速度推算物件目前位置的方法.
+- Lag Compensation(延遲補償): 伺服器回溯狀態, 依照玩家當時所見判定命中的技術.
+- Rollback Netcode(回溯式網路程式): 先預測對手輸入, 預測錯誤時回溯並重新模擬的技術.
+- Lockstep(鎖步同步): 所有玩家在相同步驟執行相同輸入的同步方式.
+- Netcode(網路程式): 處理遊戲連線, 同步和延遲的程式.
+- Replication(狀態複寫): 把伺服器物件狀態同步到用戶端的過程.
+- Delta Compression(差異壓縮): 只傳送與先前狀態不同的資料.
+- State Synchronization(狀態同步): 讓所有參與者持有一致遊戲狀態的處理.
+- Desync(不同步): 不同玩家的遊戲狀態不一致的問題.
+- Remote Procedure Call, RPC(遠端程序呼叫): 在另一台裝置上執行函式的通訊方式.
+- UDP(使用者資料包協定): 速度快但不保證送達和順序的網路協定.
+- TCP(傳輸控制協定): 保證送達和順序, 但可能增加延遲的網路協定.
+- Matchmaking(配對系統): 依照技術, 延遲或其他條件安排玩家對戰的系統.
+- Elo Rating(Elo 等級分): 依照勝負和對手強度更新玩家實力分數的方法.
+- Matchmaking Rating, MMR(配對積分): 系統用來估計玩家實力並安排對手的數值.
+- Lobby(遊戲大廳): 玩家在比賽開始前集合和設定的空間.
+- Leaderboard(排行榜): 依照分數或成績排列玩家的清單.
+- Cross-Play(跨平台連線): 讓不同平台的玩家一起遊玩的功能.
+- Cross-Progression(跨平台進度): 在不同平台共用帳號進度的功能.
+- Anti-Cheat(反作弊系統): 偵測或阻止作弊行為的系統.
+- Interest Management(關注範圍管理): 只傳送與玩家相關之資料的方法.
+- Sharding(分片): 把玩家或世界分散到多個伺服器的做法.
+- Couch Co-op(本機合作): 多名玩家在同一台裝置前合作遊玩.
+- PvP(玩家對戰): 玩家互相競爭或戰鬥的模式.
+- PvE(玩家對環境): 玩家對抗電腦敵人或環境的模式.
+
+## 16. 圖學與算繪管線
+
+- Rendering(算繪): 把場景資料計算成影像的過程, 也稱渲染.
+- Real-Time Rendering(即時算繪): 在每個影格的時間限制內完成影像計算.
+- Offline Rendering(離線算繪): 不受即時限制, 以較長時間換取高品質影像的方式.
+- Rendering Pipeline(算繪管線): 從幾何資料到最終像素的處理流程.
+- Graphics API(圖形介面 API): 程式控制 GPU 的介面, 例如 Direct3D, Vulkan, Metal 和 OpenGL.
+- Graphics Processing Unit, GPU(圖形處理器): 專門進行大量平行圖形運算的處理器.
+- Vertex(頂點): 組成模型的點, 可包含位置, 法線, 顏色和 UV.
+- Edge(邊): 連接兩個頂點的線段.
+- Face(面): 由邊圍成的表面.
+- Polygon(多邊形): 由多個頂點組成的平面形狀.
+- Triangle(三角形): GPU 算繪表面的基本幾何單位.
+- Primitive(基本圖元): 點, 線, 三角形等基本幾何元素. 也指方塊和球體等基本模型.
+- Vertex Buffer(頂點緩衝區): 儲存頂點資料的 GPU 記憶體.
+- Index Buffer(索引緩衝區): 記錄頂點連接順序, 讓頂點可以重複使用的緩衝區.
+- Rasterization(光柵化): 把幾何圖形轉換成像素片段的過程.
+- Fragment(片段): 光柵化後產生, 可能成為最終像素的資料.
+- Ray Tracing(光線追蹤): 模擬光線路徑以計算反射, 陰影和光照的技術.
+- Path Tracing(路徑追蹤): 隨機追蹤大量光線路徑, 以計算完整光照的技術.
+- Ray Marching(光線步進): 沿著光線逐步取樣, 常用於體積效果和 SDF.
+- Draw Call(繪製呼叫): CPU 要求 GPU 繪製一批幾何資料的指令.
+- Render Pass(算繪通道): 為特定目的執行的一次算繪步驟.
+- Render Target(算繪目標): 用來接收算繪結果的影像或緩衝區.
+- Offscreen Rendering(離屏算繪): 先把畫面繪製到貼圖, 不直接顯示到螢幕的算繪方式.
+- Framebuffer(影格緩衝區): 儲存顏色, 深度等畫面資料的緩衝區.
+- G-Buffer(幾何緩衝區): 儲存法線, 顏色和深度等資料, 供延遲算繪使用的多張貼圖.
+- Forward Rendering(前向算繪): 繪製物件時直接計算光照的方式.
+- Deferred Rendering(延遲算繪): 先儲存幾何資料, 之後再計算光照的方式.
+- Forward+ Rendering(增強前向算繪): 把螢幕分區, 並為每區篩選光源的前向算繪.
+- Depth Buffer, Z-Buffer(深度緩衝區): 記錄每個像素距離攝影機深度的緩衝區.
+- Depth Test(深度測試): 比較深度, 決定像素是否被其他物件遮住.
+- Depth Prepass(深度預先通道): 先只繪製深度, 以減少後續無效著色的步驟.
+- Z-Fighting(深度衝突): 兩個表面深度太接近, 造成閃爍的問題.
+- Stencil Buffer(模板緩衝區): 用整數遮罩控制哪些像素可以繪製的緩衝區.
+- Double Buffering(雙重緩衝): 在後方緩衝區完成畫面後再交換顯示的方式.
+- Back-Face Culling(背面剔除): 不繪製背向攝影機之表面的最佳化.
+- Alpha Blending(Alpha 混合): 依照透明度混合前景和背景顏色.
+- Additive Blending(加法混合): 把來源顏色加到背景上, 常用於火焰和光效.
+- Alpha Test, Alpha Cutout, Alpha Clipping(Alpha 裁切): 依照門檻保留或丟棄像素, 常用於樹葉和鐵網.
+- Premultiplied Alpha(預乘 Alpha): 事先把顏色乘上透明度, 以改善邊緣混合的格式.
+- Transparency Sorting(透明排序): 依照遠近順序繪製透明物件, 以得到正確混合結果.
+- Order-Independent Transparency, OIT(順序無關透明): 不需要排序即可正確混合透明物件的技術.
+- Texture Mapping(貼圖對應): 把影像套用到模型表面的技術.
+- Texel(紋素): 貼圖中的一個像素.
+- Texture Filtering(貼圖過濾): 在貼圖放大或縮小時決定顏色的方法.
+- Nearest-Neighbor Filtering(最近鄰過濾): 直接取最近紋素, 保留清晰方塊像素的過濾方式.
+- Bilinear Filtering(雙線性過濾): 混合周圍四個紋素, 產生平滑效果的過濾方式.
+- Trilinear Filtering(三線性過濾): 在兩個 mipmap 層級之間再進行混合的過濾方式.
+- Anisotropic Filtering, AF(各向異性過濾): 改善斜角表面貼圖清晰度的過濾方式.
+- Mipmap(多級漸遠貼圖): 預先縮小的多層貼圖, 用來減少遠處閃爍並提高效能.
+- Texture Wrapping(貼圖環繞模式): 決定 UV 超出範圍時如何取樣的設定.
+- Sampler(取樣器): 控制貼圖過濾和環繞方式的 GPU 設定.
+- Anti-Aliasing, AA(反鋸齒): 減少邊緣鋸齒的技術.
+- Aliasing(混疊失真): 取樣不足造成鋸齒, 閃爍或錯誤頻率的現象.
+- Multisample Anti-Aliasing, MSAA(多重取樣反鋸齒): 對幾何邊緣進行多次覆蓋取樣的反鋸齒.
+- Fast Approximate Anti-Aliasing, FXAA(快速近似反鋸齒): 在完成影像上偵測並柔化邊緣的反鋸齒.
+- Temporal Anti-Aliasing, TAA(時間性反鋸齒): 結合前幾個影格資料的反鋸齒.
+- Subpixel Morphological Anti-Aliasing, SMAA(子像素形態反鋸齒): 依照邊緣形狀混合像素的反鋸齒.
+- Supersampling, SSAA(超取樣): 以較高解析度算繪後再縮小的反鋸齒方法.
+- Downsampling(降低取樣): 把影像或資料轉換成較低解析度的處理.
+- Motion Vector(移動向量): 記錄像素在前後影格間位移的資料.
+- Projection Matrix(投影矩陣): 把 3D 觀察空間轉換到裁剪空間的矩陣.
+- Viewport(視埠): 畫面中用來顯示算繪結果的矩形區域.
+- Scissor Test(剪裁測試): 只允許在指定矩形內繪製像素的測試.
+- Global Uniform(全域統一變數): 多個 shader 共用, 且在同次繪製中不變的參數.
+- Bindless Rendering(無綁定算繪): Shader 以索引直接存取大量資源, 不需要逐一綁定的方式.
+- GPU-Driven Rendering(GPU 驅動算繪): 由 GPU 決定可見物件和繪製指令的方式.
+
+## 17. 光照與陰影
+
+- Point Light(點光源): 從一點向所有方向發光的光源, 例如火把.
+- Directional Light(平行光): 所有光線方向相同的光源, 常用來模擬太陽和月光.
+- Spot Light(聚光燈): 在錐形範圍內發光的光源.
+- Area Light(面光源): 從具有面積的表面發光, 可產生柔和陰影的光源.
+- Ambient Light(環境光): 均勻照亮場景的基本光, 避免陰影完全變黑.
+- Hemisphere Light(半球光): 以天空和地面兩種顏色混合的環境光.
+- Emissive(自發光): 材質自己呈現亮度的特性. 不一定會照亮其他物件.
+- Light Attenuation, Falloff(光線衰減): 光源亮度隨距離降低的現象.
+- Inverse-Square Law(平方反比定律): 光的強度與距離平方成反比的物理規律.
+- Light Radius(光照半徑): 光源可以影響的最大範圍.
+- Light Pool(光池): 光源在地面或牆面形成的明亮區域.
+- Light Flicker(光源閃爍): 讓亮度, 位置或顏色小幅隨機變化, 用來模擬火焰.
+- Color Temperature(色溫): 用 Kelvin 表示光的冷暖. 數值低偏暖, 數值高偏冷.
+- Direct Lighting(直接光照): 光線從光源直接到達表面的照明.
+- Indirect Lighting(間接光照): 光線經其他表面反彈後產生的照明.
+- Global Illumination, GI(全域光照): 模擬直接光和多次反彈光的整體照明.
+- Baked Lighting(烘焙光照): 事先計算光照並儲存, 執行時直接使用的方式.
+- Lightmap(光照貼圖): 儲存烘焙光照結果的貼圖.
+- Light Probe(光照探針): 記錄空間中某點光照, 供動態物件使用的資料.
+- Reflection Probe(反射探針): 擷取周圍環境影像, 供表面反射使用的物件.
+- Image-Based Lighting, IBL(影像式光照): 用環境影像提供漫射和反射光照的方法.
+- HDRI(高動態範圍影像): 保存大範圍亮度資訊的影像, 常作為環境光來源.
+- Spherical Harmonics, SH(球諧函數): 用少量係數表示低頻環境光的數學方法.
+- Shadow Map(陰影貼圖): 從光源視角記錄深度, 用來判斷陰影的貼圖.
+- Cube Shadow Map(立方體陰影貼圖): 用六個方向的深度為點光源產生陰影的貼圖.
+- Cascaded Shadow Maps, CSM(階層式陰影貼圖): 依照距離分區使用不同陰影精度的技術.
+- Shadow Acne(陰影痤瘡): 深度精度不足, 使表面出現錯誤條紋陰影的問題.
+- Peter Panning(陰影浮離): Shadow Bias 過大, 使陰影和物件分離的問題.
+- Shadow Bias(陰影偏移): 調整深度比較以減少 Shadow Acne 的參數.
+- Percentage-Closer Filtering, PCF(百分比漸近過濾): 平均多次陰影比較, 讓陰影邊緣變柔和的方法.
+- Soft Shadow(柔和陰影): 邊緣逐漸變淡的陰影.
+- Dynamic Shadow(動態陰影): 執行時依照光源和物件移動即時更新的陰影.
+- Hard Shadow(硬陰影): 邊緣清楚銳利的陰影.
+- Umbra and Penumbra(本影與半影): 完全無光的陰影區, 以及只受部分光照的過渡區.
+- Contact Shadow(接觸陰影): 物件接觸地面處的小範圍細節陰影.
+- Blob Shadow(圓形假陰影): 用簡單深色圓形代替真實陰影的低成本做法.
+- Ambient Occlusion, AO(環境光遮蔽): 讓縫隙和角落變暗的光照效果.
+- Screen-Space Ambient Occlusion, SSAO(螢幕空間環境光遮蔽): 用畫面深度估算 AO 的技術.
+- Ground Truth Ambient Occlusion, GTAO(基準真相環境光遮蔽): 比傳統 SSAO 更接近正確結果的螢幕空間 AO 技術.
+- Volumetric Lighting(體積光): 顯示光線穿過空氣, 灰塵或霧時之光束的效果.
+- God Rays, Light Shafts(光束效果): 從窗戶或縫隙射入的明顯光線.
+- Light Cookie, Gobo(光源遮罩): 用圖案遮罩改變光線投射形狀的技巧.
+- Key Light(主光): 決定主要明暗方向的光源.
+- Fill Light(補光): 降低主光陰影對比的輔助光源.
+- Rim Light, Back Light(輪廓光): 照亮主體邊緣, 使主體與背景分離的光線.
+- Three-Point Lighting(三點打光): 使用主光, 補光和輪廓光的基本配置.
+- Practical Light(場景可見光源): 畫面中看得見來源的燈光, 例如壁燈和蠟燭.
+- Motivated Lighting(有動機的打光): 燈光方向和顏色符合場景中可信來源的做法.
+- Low-Key Lighting(低調打光): 以大量暗部和強烈對比營造戲劇感的打光.
+- High-Key Lighting(高調打光): 以明亮, 低對比畫面營造輕快感的打光.
+- Color Bleeding(溢色): 表面顏色經由反彈光影響附近物件的現象.
+
+## 18. Shader 與材質
+
+- Shader(著色器): 在 GPU 上執行, 用來計算頂點, 像素或通用資料的程式.
+- Vertex Shader(頂點著色器): 處理每個頂點位置和屬性的 shader.
+- Fragment Shader, Pixel Shader(片段著色器): 計算每個片段顏色的 shader.
+- Geometry Shader(幾何著色器): 接收圖元並可產生新圖元的 shader.
+- Tessellation Shader(曲面細分著色器): 把表面細分成更多三角形的 shader.
+- Compute Shader(運算著色器): 執行通用平行運算的 shader.
+- Mesh Shader(網格著色器): 以小群組直接產生網格圖元的現代幾何 shader.
+- GLSL(OpenGL 著色語言): OpenGL 和 WebGL 使用的 shader 語言.
+- HLSL(高階著色語言): Direct3D 使用的 shader 語言.
+- WGSL(WebGPU 著色語言): WebGPU 使用的 shader 語言.
+- Shader Graph(著色器節點圖): 用節點建立 shader 的視覺化工具.
+- Uniform(統一變數): 從 CPU 傳給 shader, 且在同次繪製中保持不變的數值.
+- Vertex Attribute(頂點屬性): 每個頂點各自擁有的資料, 例如位置和 UV.
+- Varying(插值變數): 從頂點 shader 傳出, 並在三角形內插值的資料.
+- Shader Variant, Permutation(著色器變體): 因功能開關不同而編譯出的 shader 版本.
+- Material(材質): 描述表面外觀的 shader 和參數組合.
+- Material Instance(材質實例): 共用同一材質邏輯, 但使用不同參數的版本.
+- Physically Based Rendering, PBR(基於物理的算繪): 以物理規則模擬光線與表面互動的方法.
+- BRDF(雙向反射分布函數): 描述光從不同方向射入和反射比例的函數.
+- Albedo, Base Color(基礎色): 不包含光照和陰影的表面顏色.
+- Metallic(金屬度): 決定表面是否呈現金屬反射特性的參數.
+- Roughness(粗糙度): 決定反射清晰或模糊程度的參數.
+- Specular(鏡面反射): 光線在表面形成高光和反射的部分.
+- Diffuse(漫反射): 光線向各方向散射的部分.
+- Fresnel Effect(菲涅耳效應): 視線越接近平行表面, 反射越強的現象.
+- Normal Map(法線貼圖): 用貼圖改變表面法線, 以產生細節凹凸感的技術.
+- Bump Map(凹凸貼圖): 用灰階高度影響光照, 產生凹凸感的貼圖.
+- Displacement Map(置換貼圖): 依照貼圖數值實際移動頂點的技術.
+- Parallax Occlusion Mapping, POM(視差遮蔽貼圖): 依照視角偏移 UV, 模擬表面深度的技術.
+- Subsurface Scattering, SSS(次表面散射): 光線進入皮膚或蠟等材質後散射再射出的現象.
+- Clear Coat(透明塗層): 模擬車漆或亮光漆表面額外反射層的材質特性.
+- Lambert Shading(蘭伯特著色): 依照光線與法線夾角計算漫射亮度的模型.
+- Blinn-Phong Shading(Blinn-Phong 著色): 以半角向量計算高光的傳統光照模型.
+- Gouraud Shading(高洛德著色): 先在頂點計算光照, 再於三角形內插值的方法.
+- Flat Shading(平面著色): 每個面使用相同法線, 呈現明顯稜面的方法.
+- Smooth Shading(平滑著色): 在面之間插值法線, 使表面看起來平滑的方法.
+- Cel Shading, Toon Shading(賽璐璐著色): 用少量色階模擬動畫或漫畫風格的著色.
+- Matcap(材質捕捉貼圖): 用球體影像直接提供光照和材質外觀的技術.
+- Triplanar Mapping(三平面投影貼圖): 從三個軸投影貼圖並混合, 不需要 UV 的方法.
+- UV Scrolling(UV 捲動): 移動 UV 座標, 使貼圖產生流動效果的技巧.
+- Flow Map(流向圖): 用貼圖記錄流動方向, 常用於水和熔岩.
+- Dissolve Effect(溶解效果): 用雜訊和門檻逐步隱藏物件的 shader 效果.
+- Outline Shader(描邊著色器): 在物件邊緣加上輪廓線的 shader.
+- Inverted Hull(反轉外殼描邊): 放大模型並只顯示背面, 以產生描邊的方法.
+- Rim Shading(邊緣光著色): 依照視角與法線夾角提亮邊緣的 shader 技巧.
+- Vertex Displacement(頂點位移): 在 shader 中移動頂點, 用於波浪, 草和旗幟.
+- Vertex Color(頂點色): 儲存在頂點上的顏色, 可用來上色或作為遮罩.
+- Screen-Door Transparency(紗門透明): 以固定圖案丟棄像素, 模擬半透明的方法.
+- Dithered Fade(抖色淡出): 用抖色圖案逐步丟棄像素, 讓物件淡出且不需要透明排序的方法.
+- Planar Reflection(平面反射): 從鏡像視角再次算繪場景, 用於水面或鏡子的反射.
+- Screen-Space Reflection, SSR(螢幕空間反射): 用畫面現有資料計算反射的技術.
+- Refraction(折射): 光線通過不同介質時改變方向的現象.
+- Caustics(焦散): 光線經水或玻璃聚集後形成的明亮圖案.
+- Anisotropic Material(各向異性材質): 反射會沿特定方向拉長的材質, 例如髮絲金屬.
+
+## 19. 後製處理與畫面風格
+
+- Post-Processing(後製處理): 場景算繪完成後, 對整張畫面套用效果的步驟.
+- Full-Screen Quad(全螢幕四邊形): 覆蓋整個畫面, 用來執行後製 shader 的幾何圖形.
+- Effect Composer(效果合成器): 依序執行多個後製通道的系統.
+- Bloom(泛光): 讓高亮度區域向周圍發光的效果.
+- Tone Mapping(色調對應): 把 HDR 亮度壓縮到螢幕可顯示範圍的處理.
+- High Dynamic Range, HDR(高動態範圍): 能保存或顯示更大亮度範圍的技術.
+- ACES(ACES 色彩編碼系統): 電影業制定, 也常用於遊戲色調處理的色彩管理標準.
+- Exposure(曝光): 控制整體畫面亮度的設定.
+- Eye Adaptation, Auto Exposure(自動曝光): 模擬眼睛適應明暗, 自動調整曝光的效果.
+- Color Grading(調色): 調整畫面色彩, 對比和氣氛的處理.
+- Lookup Table, LUT(色彩查找表): 把輸入顏色對應到新顏色的表格.
+- Gamma Correction(Gamma 校正): 在線性光照數值和顯示器編碼之間轉換的處理.
+- Linear Color Space(線性色彩空間): 數值與光強度成正比, 適合計算光照的色彩空間.
+- sRGB(sRGB 色彩空間): 一般螢幕和影像常用的標準色彩空間.
+- Depth of Field, DOF(景深): 只有對焦距離附近清晰, 其他區域模糊的效果.
+- Bokeh(散景): 失焦亮點形成的形狀和模糊品質.
+- Tilt-Shift(移軸效果): 保留一條清晰帶並模糊其他區域, 使場景看起來像微縮模型.
+- Diorama Look(微縮模型風格): 讓場景看起來像小型立體模型的畫面風格.
+- Motion Blur(動態模糊): 依照攝影機或物件移動產生模糊的效果.
+- Vignette(暗角): 讓畫面邊緣逐漸變暗, 使視線集中於中央的效果.
+- Film Grain(底片顆粒): 加入細微雜訊, 模擬底片質感的效果.
+- Chromatic Aberration(色差): 模擬鏡頭使不同顏色分離的效果.
+- Lens Flare(鏡頭耀光): 強光在鏡頭內反射形成的光斑效果.
+- Lens Distortion(鏡頭變形): 模擬桶狀或枕狀變形的效果.
+- Lens Dirt(鏡頭髒污): 強光下顯示鏡頭灰塵和污漬的效果.
+- Gaussian Blur(高斯模糊): 依照高斯分布加權平均周圍像素的模糊.
+- Depth-Aware Blur(深度感知模糊): 依照像素深度調整模糊, 避免前景和背景顏色互相滲入的處理.
+- Sharpening(銳利化): 增加邊緣對比, 使影像看起來更清晰的處理.
+- Dithering(抖色): 用有規則或隨機的像素圖案模擬中間色階的技術.
+- Ordered Dithering(有序抖色): 用固定門檻矩陣產生規則圖案的抖色.
+- Screen-Door Effect(紗門效應): 畫面看起來像隔著紗網的瑕疵. 過強的抖色或 VR 螢幕的像素間隙都會造成此現象.
+- Bayer Matrix(Bayer 矩陣): 有序抖色常用的門檻數值矩陣.
+- Blue Noise(藍雜訊): 高頻且分布均勻的雜訊, 用於抖色時圖案較不明顯.
+- Error Diffusion(誤差擴散): 把量化誤差分配到相鄰像素的抖色方法.
+- Banding(色帶): 色階不足, 使漸層出現明顯條紋的問題.
+- Posterization(色調分離): 減少色階數量, 使畫面呈現明顯色塊的效果.
+- Color Quantization(色彩量化): 把大量顏色減少到有限色盤的處理.
+- Pixelation(像素化): 降低解析度, 使像素方塊明顯可見的效果.
+- Scanlines(掃描線): 模擬 CRT 螢幕水平線的效果.
+- CRT Effect(CRT 螢幕效果): 模擬映像管螢幕彎曲, 掃描線和光暈的效果.
+- Edge Detection(邊緣偵測): 用深度, 法線或顏色差異找出輪廓的處理.
+- Sobel Filter(Sobel 濾鏡): 計算影像梯度以偵測邊緣的濾鏡.
+- Fog(霧效): 依照距離或高度混合霧色的效果.
+- Volumetric Fog(體積霧): 具有空間厚度, 並會受到光源影響的霧效.
+- Haze(薄霾): 使遠處物體對比降低的輕微霧化現象.
+- Heat Distortion, Heat Haze(熱扭曲): 用畫面偏移模擬高溫空氣的效果.
+- Low-Resolution Rendering(低解析度算繪): 以低解析度算繪再放大, 用於風格化或節省效能.
+- Non-Photorealistic Rendering, NPR(非擬真算繪): 刻意呈現繪畫, 卡通或素描等風格的算繪.
+- Photorealism(擬真風格): 盡可能接近真實照片的畫面風格.
+- Stylized Rendering(風格化算繪): 為了美術表現而簡化或誇張真實外觀的算繪.
+
+## 20. 攝影機與鏡頭
+
+- Camera(攝影機): 決定玩家看到場景哪個部分的虛擬觀察點.
+- Field of View, FOV(視野角度): 攝影機可以看到的角度範圍.
+- Frustum(視錐): 透視攝影機可見範圍形成的截頭錐體.
+- Near Plane and Far Plane(近平面與遠平面): 決定攝影機最近和最遠可見距離的平面.
+- Perspective Projection(透視投影): 遠處物件看起來較小的投影方式.
+- Orthographic Projection(正交投影): 物件大小不隨距離改變的投影方式.
+- Isometric View(等角視角): 三個軸以相同比例呈現的斜上方視角.
+- Dimetric View(二等角視角): 兩個軸使用相同比例的視角, 許多像素風"等角"遊戲實際採用此方式.
+- Three-Quarter View(四分之三視角): 從斜上方同時看見物件頂面和側面的視角.
+- Top-Down View(俯視視角): 攝影機從正上方或接近正上方向下看的視角.
+- Side-Scrolling View(橫向捲軸視角): 從側面觀看, 畫面隨角色水平移動的視角.
+- First-Person View(第一人稱視角): 以角色眼睛位置觀看的視角.
+- Third-Person View(第三人稱視角): 從角色外部觀看角色的視角.
+- Over-the-Shoulder Camera(越肩視角): 攝影機位於角色肩膀後方的視角.
+- Follow Camera(跟隨攝影機): 自動跟隨角色移動的攝影機.
+- Camera Smoothing(攝影機平滑化): 讓攝影機逐漸接近目標位置, 避免突然移動的處理.
+- Camera Dead Zone(攝影機靜止區): 角色在此範圍內移動時, 攝影機不會跟隨的區域.
+- Look-Ahead(前視偏移): 攝影機朝角色移動或瞄準方向提前偏移.
+- Camera Lag(攝影機延後跟隨): 刻意讓攝影機稍慢跟上角色的效果.
+- Spring Arm, Camera Boom(攝影機彈簧臂): 維持攝影機距離, 並在碰到障礙時縮短的元件.
+- Camera Collision(攝影機碰撞): 避免攝影機穿過牆壁的處理.
+- Camera Occlusion(攝影機遮擋): 場景物件擋在攝影機與角色之間的情況.
+- Occlusion Fade, Wall Cutaway(遮擋淡出與牆面剖除): 讓擋住角色的牆壁變透明或降低高度的技巧.
+- Orbit Camera(環繞攝影機): 以目標為中心旋轉的攝影機.
+- Free Camera(自由攝影機): 可以不受角色限制自由移動的攝影機.
+- Cinematic Camera(電影攝影機): 為演出設計鏡位, 移動和焦距的攝影機.
+- Pan(水平搖鏡): 攝影機在原位左右旋轉.
+- Tilt(垂直搖鏡): 攝影機在原位上下旋轉.
+- Roll(滾轉): 攝影機沿視線方向旋轉.
+- Dolly(推軌鏡頭): 攝影機本身向前或向後移動.
+- Truck(橫移鏡頭): 攝影機本身向左或向右移動.
+- Zoom(變焦): 改變焦距或正交大小, 使畫面放大或縮小.
+- Dolly Zoom(滑動變焦): 同時移動攝影機和改變 FOV, 使背景產生壓縮或拉伸.
+- Crane Shot(升降鏡頭): 攝影機大幅上升或下降的鏡頭.
+- Tracking Shot(跟拍鏡頭): 攝影機跟隨移動主體的鏡頭.
+- Establishing Shot(建立鏡頭): 用廣闊畫面說明場景位置和環境的鏡頭.
+- Close-Up(特寫): 讓臉部或物件占據大部分畫面的鏡頭.
+- Medium Shot(中景): 大約拍攝角色腰部以上的鏡頭.
+- Wide Shot(遠景): 顯示角色全身和周圍環境的鏡頭.
+- Dutch Angle(荷蘭式傾斜鏡頭): 傾斜攝影機, 以表現不安或混亂的構圖.
+- Jump Cut(跳接): 在相似畫面間突然跳過時間的剪接.
+- Match Cut(匹配剪接): 用相似形狀或動作連接兩個鏡頭的剪接.
+- Crossfade, Dissolve(交叉淡化): 前一個畫面淡出時, 下一個畫面同時淡入的轉場.
+- 180-Degree Rule(180 度規則): 攝影機維持在角色連線同一側, 以保持方向一致的原則.
+- Rule of Thirds(三分法): 把主體放在畫面三等分線或交點的構圖方法.
+- Framing(取景): 決定主體在畫面中的位置和大小.
+- Headroom(頭部空間): 角色頭頂與畫面上緣之間的距離.
+- Focal Length(焦距): 決定鏡頭視角和放大程度的數值.
+- Long Lens, Telephoto(長焦鏡頭): 視野窄, 會壓縮前後距離感的鏡頭.
+- Wide-Angle Lens(廣角鏡頭): 視野寬, 會強化透視感的鏡頭.
+- Aperture(光圈): 控制進光量和景深的鏡頭開口.
+- Focus Pull, Rack Focus(移焦): 在鏡頭中把焦點從一個主體移到另一個主體.
+- Aspect Ratio(畫面比例): 畫面寬度與高度的比例.
+- Letterbox(上下黑邊): 為維持畫面比例, 在上下加入的黑邊.
+
+## 21. 特效
+
+- Visual Effects, VFX(視覺特效): 火焰, 煙霧, 魔法和爆炸等動態視覺表現.
+- Particle System(粒子系統): 用大量小物件模擬火, 煙, 火花等效果的系統.
+- Particle Emitter(粒子發射器): 決定粒子產生位置, 方向和數量的元件.
+- Sub-Emitter(子發射器): 在粒子產生, 碰撞或消失時, 觸發另一組粒子的發射器.
+- Emission Rate(發射率): 每秒產生的粒子數量.
+- Burst(瞬間爆發): 在同一時間產生大量粒子.
+- Particle Lifetime(粒子壽命): 粒子從產生到消失的時間.
+- Size over Lifetime(隨壽命改變大小): 粒子在存在期間依曲線改變大小.
+- Color over Lifetime(隨壽命改變顏色): 粒子在存在期間依漸層改變顏色.
+- Billboard(公告板): 永遠面向攝影機的平面物件.
+- GPU Particles(GPU 粒子): 由 GPU 更新, 可支援大量數目的粒子.
+- Soft Particles(柔和粒子): 接近場景表面時逐漸淡出, 以避免明顯切線的粒子.
+- Flipbook(翻頁貼圖動畫): 依序播放一張貼圖內的多個影格.
+- Trail Effect(拖尾效果): 在移動物件後方留下軌跡的效果.
+- Ribbon Renderer(條帶算繪器): 依照物件經過的位置產生連續條狀網格的元件.
+- Weapon Trail, Slash Arc(武器軌跡): 顯示揮砍路徑的弧形特效.
+- Impact Effect(命中特效): 攻擊碰到目標時出現的火花, 碎片或閃光.
+- Muzzle Flash(槍口火焰): 槍械開火時出現的短暫火光.
+- Sparks(火花): 金屬碰撞或燃燒時噴出的亮點.
+- Embers(餘燼): 從火焰上升並逐漸熄滅的發光小顆粒.
+- Dust Motes(空氣塵埃): 在光束中漂浮的細小灰塵.
+- Ambient Particles(環境粒子): 飄浮在場景中, 用來增加空氣感和深度的細小粒子.
+- Debris(碎片): 物件破壞後飛散的小塊.
+- Gibs(屍塊碎片): 敵人死亡時飛散的身體碎塊.
+- Decal(貼花): 投影在表面上的圖案, 例如血跡, 彈孔和裂痕.
+- Splat(飛濺痕跡): 液體打到表面後留下的不規則圖案.
+- Shockwave(衝擊波): 從中心快速向外擴散的環形效果.
+- Explosion(爆炸特效): 結合閃光, 火焰, 煙霧和碎片的效果.
+- Smoke Plume(煙柱): 持續向上擴散的煙霧.
+- Fire Effect(火焰特效): 用粒子, 翻頁動畫或 shader 表現火焰.
+- Glow(光暈): 發光物件周圍的柔和光.
+- Aura(靈氣特效): 圍繞角色, 用來表示狀態或力量的效果.
+- Beam(光束特效): 連接兩點的雷射, 閃電或魔法光線.
+- Lightning Effect(閃電特效): 用分支折線和閃光表現電流的效果.
+- Weather Effects(天氣特效): 雨, 雪, 風和雷電等效果.
+- Water Ripple(水波紋): 物體接觸水面後向外擴散的波紋.
+- Mesh Particle(網格粒子): 使用 3D 模型而非平面圖片的粒子.
+- Force Field(力場): 用風, 吸引力或漩渦影響粒子運動的區域.
+- Turbulence(亂流): 讓粒子產生不規則移動的力.
+- Curl Noise(旋度雜訊): 產生類似流體漩渦且不會集中於一點的向量雜訊.
+- Noise Texture(雜訊貼圖): 儲存雜訊圖案的貼圖, 常用於火焰, 水面和溶解效果.
+- Erosion Mask(侵蝕遮罩): 隨粒子壽命改變門檻, 讓煙霧或火焰邊緣逐漸破碎的遮罩.
+- VFX Graph(特效節點圖): 用節點建立粒子和特效行為的工具.
+- Screen Flash(畫面閃光): 用短暫全螢幕顏色強調爆炸, 受傷或事件.
+- Afterimage(殘影): 在角色後方短暫留下影像, 用來表現高速移動.
+- Overdraw-Heavy Effect(高重繪特效): 大量透明層重疊, 容易增加 GPU 負擔的特效.
+
+## 22. 美術基礎與概念設計
+
+- Art Direction(美術指導): 決定並維持整體視覺風格的工作.
+- Art Style(美術風格): 造型, 色彩, 材質和光線共同形成的視覺特徵.
+- Art Bible(美術聖經): 說明風格規範, 參考和禁止事項的文件.
+- Style Guide(風格指南): 確保素材外觀一致的規則文件.
+- Concept Art(概念美術): 在正式製作前探索角色, 場景和氣氛的圖像.
+- Mood Board(情緒板): 收集圖片, 顏色和材質以說明氣氛的參考板.
+- Reference(參考資料): 協助美術準確製作的照片, 作品或實物資料.
+- Key Art(主視覺): 用於宣傳, 代表遊戲形象的主要圖像.
+- Thumbnail Sketch(縮圖草稿): 快速探索構圖或造型的小型草圖.
+- Silhouette(剪影): 只看外輪廓時的形狀, 用來檢查角色辨識度.
+- Shape Language(形狀語言): 用圓形, 方形和三角形等造型傳達個性的方法.
+- Character Design(角色設計): 規劃角色外觀, 服裝, 比例和個性的工作.
+- Environment Design(場景設計): 規劃遊戲空間外觀, 結構和氣氛的工作.
+- Turnaround(角色轉面圖): 顯示角色正面, 側面和背面的設計圖.
+- Model Sheet(角色設定圖): 統一角色比例, 表情, 姿勢和細節的參考圖.
+- Composition(構圖): 安排畫面元素位置和關係的方法.
+- Focal Point(視覺焦點): 畫面中最先吸引注意的位置.
+- Visual Hierarchy(視覺層級): 用大小, 對比和位置表現資訊重要程度.
+- Value Hierarchy(明度層級): 用明暗差異區分主體, 互動物件和背景重要程度的方法.
+- Contrast(對比): 明暗, 色彩, 大小或形狀的差異程度.
+- Negative Space(負空間): 主體周圍或之間的空白區域.
+- Hue(色相): 顏色的種類, 例如紅, 黃和藍.
+- Saturation(飽和度): 顏色鮮豔的程度.
+- Value(明度): 顏色明亮或黑暗的程度.
+- Color Palette(色盤): 作品選用的一組顏色.
+- Complementary Colors(互補色): 色環上相對的顏色, 並列時對比強烈.
+- Analogous Colors(類似色): 色環上相鄰的顏色, 搭配時較和諧.
+- Warm and Cool Colors(暖色與冷色): 紅, 橙, 黃等暖色, 以及藍, 綠等冷色.
+- Warm-Cool Contrast(冷暖對比): 並置暖色和冷色, 用來增加張力和層次的配色方法.
+- Accent Color(強調色): 少量使用, 用來吸引注意的顏色.
+- Desaturation(去飽和): 降低顏色鮮豔度的處理.
+- Atmospheric Perspective(大氣透視): 遠處物件對比降低, 顏色接近天空的視覺現象.
+- Vanishing Point(消失點): 平行線在透視畫面中看似會合的點.
+- Foreground, Midground, Background(前景, 中景與背景): 依照距離劃分的畫面層次.
+- Chiaroscuro(明暗對照法): 以強烈明暗對比塑造立體感和戲劇性的技法.
+- Visual Noise(視覺雜訊): 過多細節造成畫面混亂, 並干擾重要資訊的現象.
+- Matte Painting(數位繪景): 用繪畫或影像合成製作的遠景背景.
+- Photobashing(照片拼貼繪製): 拼合照片並加工, 快速完成概念圖的方法.
+- Grimdark(黑暗嚴酷風格): 以絕望, 暴力和陰暗氣氛為特色的風格.
+- Low Poly Style(低多邊形風格): 刻意使用少量多邊形和明顯稜面的風格.
+- Lo-Fi, Retro Aesthetic(低保真復古風格): 刻意使用低解析度, 低面數和少量色階, 重現早期遊戲外觀的風格.
+
+## 23. 2D 美術與像素藝術
+
+- Sprite(精靈圖): 遊戲中獨立顯示和移動的 2D 圖像.
+- Sprite Sheet(精靈圖表): 把多個動畫影格或圖像放在同一張圖的檔案.
+- Texture Atlas(貼圖集): 把多張小圖合併成一張大貼圖, 以減少繪製呼叫的做法.
+- Pixel Art(像素藝術): 以手動安排像素為特色的數位美術.
+- Pixel Perfect(像素對齊): 確保每個美術像素整齊對應螢幕像素的顯示方式.
+- Mixels(混合像素密度): 同一畫面使用不同大小的像素, 造成外觀不一致的問題.
+- Pixels Per Unit, PPU(每單位像素數): 決定一個世界單位對應多少圖像像素的設定.
+- Integer Scaling(整數縮放): 只以整數倍率放大, 避免像素大小不一致的方法.
+- Tile(圖塊): 可以依格子拼接的 2D 圖像單位.
+- Autotile(自動圖塊): 依照相鄰圖塊自動選擇邊角圖案的功能.
+- Seamless Texture(無縫貼圖): 重複排列時看不出接縫的貼圖.
+- Parallax Scrolling(視差捲動): 讓不同背景層以不同速度移動, 產生深度感的技巧.
+- 9-Slice, Nine-Patch(九宮格切割): 把圖像分成九區, 讓 UI 放大時邊角不變形的方法.
+- Indexed Color(索引色): 像素只記錄色盤編號的圖像格式.
+- Palette Swap(色盤替換): 更換顏色表, 以同一張圖製作不同版本的技巧.
+- Manual Anti-Aliasing(手動反鋸齒): 像素美術手動加入中間色以柔化邊緣的方法.
+- Jaggies(鋸齒線): 像素線條不規則階梯造成的不平順外觀.
+- Hue Shifting(色相偏移): 在明暗變化時同時改變色相, 使配色更豐富的技巧.
+- Sub-Pixel Animation(次像素動畫): 改變像素顏色, 表現小於一個像素之移動的技巧.
+- Onion Skinning(洋蔥皮功能): 同時顯示前後影格, 協助繪製動畫的功能.
+- Outline(輪廓線): 圍繞物件邊緣的線條.
+- Line Art(線稿): 只使用線條, 尚未上色的圖稿.
+- Cel(賽璐璐片): 傳統動畫中繪製角色的透明片. 在 2D 軟體中也指單一圖層影格.
+- Vector Graphics(向量圖形): 以數學路徑描述, 可以任意縮放的圖形.
+- Raster Graphics, Bitmap(點陣圖): 以像素格子儲存的圖像.
+- Alpha Channel(Alpha 通道): 儲存透明度的圖像通道.
+- Y-Sorting(Y 軸排序): 依照物件垂直位置決定前後遮擋的 2D 排序方法.
+- Sorting Layer(排序圖層): 控制 2D 物件繪製先後的群組.
+- Character Portrait, Tachie(角色立繪): 在對話或選單中顯示的角色圖像.
+- Splash Art(角色宣傳插畫): 精細呈現角色或場景的大型插畫.
+- Icon Design(圖示設計): 用小型圖像清楚表示功能或物品的設計.
+
+## 24. 3D 建模與貼圖
+
+- 3D Modeling(3D 建模): 建立立體物件形狀的工作.
+- Mesh(網格): 由頂點, 邊和面組成的 3D 模型資料.
+- Topology(拓撲): 模型表面多邊形的排列結構.
+- Edge Loop(循環邊): 沿表面連續繞行的一圈邊, 有助於控制形狀和變形.
+- Quad(四邊面): 由四個頂點組成, 適合編輯和變形的面.
+- N-gon(多邊面): 超過四個邊的面, 可能在變形或平滑時產生問題.
+- Low Poly(低面數模型): 多邊形數量較少的模型.
+- Hero Asset(主角級資源): 位於視覺焦點, 因此分配較多面數和貼圖預算的重要模型.
+- High Poly(高面數模型): 多邊形數量多且細節豐富的模型.
+- Polycount(多邊形數量): 模型使用的多邊形或三角形總數.
+- Retopology(重新拓撲): 重新建立較乾淨且面數合適之網格的工作.
+- Decimation(減面): 自動降低模型多邊形數量的處理.
+- Subdivision Surface(細分曲面): 反覆細分網格, 以產生平滑表面的方法.
+- Box Modeling(方塊建模): 從簡單方塊開始, 逐步增加細節的方法.
+- Hard Surface Modeling(硬表面建模): 製作機械, 武器和建築等堅硬物件的方法.
+- Organic Modeling(有機建模): 製作人物, 動物和植物等自然形狀的方法.
+- Digital Sculpting(數位雕刻): 用類似雕塑的筆刷塑造高細節模型的方法.
+- Extrude(擠出): 把面或邊向外延伸以建立新幾何.
+- Bevel, Chamfer(倒角): 把銳利邊緣變成斜面或圓角的操作.
+- Boolean Operation(布林運算): 對兩個模型進行聯集, 差集或交集的操作.
+- Constructive Solid Geometry, CSG(構造實體幾何): 用布林運算組合基本形狀來建立模型的方法.
+- Kitbashing(零件拼裝): 重複使用現有零件, 快速組成新模型的方法.
+- Procedural Modeling(程序化建模): 用程式, 規則和參數產生模型的方法.
+- Photogrammetry(攝影測量): 用大量照片重建真實物件 3D 模型的技術.
+- UV Mapping(UV 對應): 把 3D 表面位置對應到 2D 貼圖座標的處理.
+- UV Unwrapping(UV 展開): 把模型表面攤平成 2D 圖形的操作.
+- UV Seam(UV 接縫): UV 展開時切開表面的邊.
+- UV Island(UV 島): UV 空間中一塊相連的展開區域.
+- Texel Density(紋素密度): 模型表面單位面積對應的貼圖像素數量.
+- Texture(貼圖): 套用到模型表面的影像或資料.
+- Texture Baking(貼圖烘焙): 把高模細節, 光照或其他資料計算並存入貼圖的處理.
+- Trim Sheet(飾條貼圖): 含有多種可重複邊條細節, 供多個模型共用的貼圖.
+- Tileable Texture(可拼接貼圖): 可以重複鋪滿大面積的貼圖.
+- Texture Painting(貼圖繪製): 直接在模型或 UV 上繪製表面顏色的工作.
+- Hand-Painted Texture(手繪貼圖): 以繪畫方式表現光影和材質的貼圖.
+- Channel Packing(通道封裝): 把多張灰階圖存入同一張貼圖不同色彩通道的做法.
+- ORM Map(ORM 貼圖): 用 RGB 通道分別儲存 AO, Roughness 和 Metallic 的貼圖.
+- Procedural Texture(程序化貼圖): 由演算法和參數產生的貼圖.
+- Smoothing Group, Hard Edge(平滑群組與硬邊): 控制相鄰面法線是否平滑連接的設定.
+- Level of Detail Model, LOD Model(細節層次模型): 供不同觀看距離使用的簡化模型版本.
+- Impostor(替身圖片): 用平面影像代替遠方 3D 物件的技術.
+- Manifold Geometry(流形幾何): 封閉且結構有效, 沒有異常相連邊面的幾何.
+- Flipped Normal(法線翻轉): 面的方向錯誤, 造成表面消失或光照異常的問題.
+- Origin(原點): 模型座標的基準位置.
+- glTF(glTF 格式): 適合即時算繪和網頁傳輸的開放 3D 檔案格式.
+- FBX(FBX 格式): 常用來交換模型, 骨架和動畫的 3D 檔案格式.
+- OBJ(OBJ 格式): 儲存靜態模型幾何的簡單 3D 檔案格式.
+- USD(通用場景描述): 用於交換和組合複雜 3D 場景的格式與框架.
+
+## 25. 動畫與綁定
+
+- Animation(動畫): 用連續變化的影像或姿勢表現動作.
+- Keyframe(關鍵影格): 記錄重要姿勢或數值的時間點.
+- Inbetween(中間影格): 連接兩個關鍵影格的過渡影格.
+- Frame-by-Frame Animation(逐格動畫): 每個影格都單獨製作的動畫.
+- Skeletal Animation(骨架動畫): 用骨架移動模型的動畫方式.
+- Rigging(骨架綁定): 為模型建立骨架和控制器的工作.
+- Bone(骨骼): 骨架中控制模型局部移動的節點.
+- Skeleton, Armature(骨架): 由父子階層骨骼組成, 用來控制模型姿勢的結構.
+- Skinning(蒙皮): 設定骨骼如何影響模型頂點的處理.
+- Weight Painting(權重繪製): 用筆刷設定骨骼對頂點影響程度的操作.
+- Forward Kinematics, FK(正向運動學): 從父骨骼到子骨骼依序旋轉以產生姿勢的方法.
+- Inverse Kinematics, IK(反向運動學): 先指定手腳末端位置, 再計算關節角度的方法.
+- Foot IK(腳部 IK): 讓腳掌貼合地形高度和坡度的技術.
+- Foot Sliding(滑步): 移動速度與步伐不符, 使腳在地面滑動的問題.
+- Blend Shape, Morph Target(變形目標): 在不同頂點位置之間混合, 常用於表情.
+- Walk Cycle(走路循環): 可以無縫重複播放的走路動畫.
+- Run Cycle(跑步循環): 可以無縫重複播放的跑步動畫.
+- Idle Animation(待機動畫): 角色沒有行動時播放的動畫.
+- Attack Animation(攻擊動畫): 包含起手, 攻擊和收招的動畫.
+- Locomotion(移動動畫系統): 控制走路, 跑步, 轉向和停止的動畫系統.
+- Animation State Machine(動畫狀態機): 控制動畫片段播放和切換條件的系統.
+- Animation Blending(動畫混合): 平滑結合兩個或多個動畫的技術.
+- Blend Tree, Blend Space(混合樹): 依照速度或方向參數混合多個動畫的結構.
+- Animation Layer(動畫圖層): 讓身體不同部位同時播放不同動畫的功能.
+- Avatar Mask(動畫骨骼遮罩): 指定動畫只影響哪些骨骼的設定.
+- Additive Animation(疊加動畫): 把動作差異加到基礎動畫上的方法.
+- Root Motion(根骨骼位移): 由動畫本身的根骨骼移動角色的方式.
+- In-Place Animation(原地動畫): 角色在動畫中不前進, 位移由程式控制的方式.
+- Animation Event, Notify(動畫事件): 在指定影格觸發音效, 特效或傷害判定的標記.
+- Animation Retargeting(動畫重新對應): 把一個角色的動畫套用到不同骨架的處理.
+- Motion Capture, Mocap(動作捕捉): 記錄真人動作並轉換成角色動畫的技術.
+- Motion Matching(動作匹配): 從大量動作資料中持續選擇最符合目前狀態之片段的技術.
+- Procedural Animation(程序化動畫): 由程式即時計算, 而非預先製作的動畫.
+- Secondary Motion(次要動作): 頭髮, 披風或配件隨主要動作產生的運動.
+- Spring Bone(彈簧骨骼): 用簡化彈簧計算, 讓頭髮, 披風或配件自動晃動的骨骼.
+- Arc(動作弧線): 自然動作沿弧形移動的原則.
+- Timing(時間掌握): 用影格數量控制動作速度和重量感.
+- Spacing(間距): 相鄰影格間的移動距離, 會影響加速和減速感.
+- Slow In and Slow Out(慢進慢出): 動作開始和結束較慢, 中間較快的原則.
+- Staging(動作呈現): 用姿勢和構圖清楚表達動作意圖的原則.
+- Exaggeration(誇張): 放大動作或表情, 使表現更清楚有力.
+- Overlapping Action(重疊動作): 身體不同部分以不同時間開始和停止的原則.
+- Pose to Pose(姿勢對姿勢): 先製作關鍵姿勢, 再補上中間影格的方法.
+- Smear Frame(拖影影格): 刻意拉長或模糊造型, 用來表現高速動作的影格.
+- Hold Frame(停格): 讓同一姿勢維持多個影格.
+- Animation Curve(動畫曲線): 表示數值隨時間變化的可編輯曲線.
+- Facial Animation(臉部動畫): 表現角色表情和嘴形的動畫.
+- Lip Sync(對嘴): 讓嘴形配合語音的處理.
+- Cutout Animation(剪紙動畫): 分開身體部件並移動旋轉的 2D 動畫方式.
+- T-Pose, A-Pose(T 字與 A 字姿勢): 綁定角色時使用的標準初始姿勢.
+
+## 26. UI 與 UX
+
+- User Interface, UI(使用者介面): 玩家查看資訊和操作遊戲的介面.
+- User Experience, UX(使用者體驗): 玩家使用產品時的整體感受和效率.
+- Heads-Up Display, HUD(抬頭顯示介面): 遊玩時持續顯示生命值, 金錢等資訊的畫面.
+- Minimalist HUD(極簡 HUD): 只保留必要資訊, 以減少畫面干擾的 HUD 設計.
+- Diegetic UI(劇情內介面): 存在於遊戲世界, 角色也看得到的介面.
+- Non-Diegetic UI(劇情外介面): 只有玩家看得到, 不存在於遊戲世界的介面.
+- Spatial UI(空間介面): 放在 3D 世界中的介面, 但角色不一定看得到.
+- Meta UI(後設介面): 用畫面效果表達角色狀態, 但不存在於 3D 空間的介面, 例如受傷時螢幕邊緣變紅.
+- Health Bar(血條): 用長條顯示剩餘生命值的介面.
+- Heart Container(愛心容器): 用愛心數量表示最大生命值的介面.
+- Minimap(小地圖): 顯示附近地形, 目標和敵人的小型地圖.
+- Fog of War(戰爭迷霧): 隱藏未探索或目前看不到之區域的機制.
+- Crosshair, Reticle(準星): 顯示瞄準位置的標記.
+- Tooltip(工具提示): 指向項目時顯示的說明.
+- Prompt(操作提示): 告知玩家目前可使用按鍵或行動的訊息.
+- Toast Notification(浮動通知): 短暫出現並自動消失的訊息.
+- Modal Dialog(強制回應對話框): 必須先處理, 才能回到原介面的視窗.
+- Main Menu(主選單): 遊戲開始時提供開始, 設定和離開等選項的介面.
+- Pause Menu(暫停選單): 遊戲暫停時顯示的介面.
+- Title Screen(標題畫面): 顯示遊戲名稱和進入提示的畫面.
+- Title Card(標題字卡): 短暫顯示遊戲或章節名稱, 然後自動消失的畫面.
+- Death Screen, Run Summary(死亡結算畫面): 角色死亡後顯示本局成績和統計資料的畫面.
+- Loading Screen(載入畫面): 載入資源時顯示的畫面.
+- Splash Screen(啟動畫面): 遊戲啟動時顯示公司或引擎標誌的畫面.
+- Radial Menu(環形選單): 選項排列成圓形, 適合搖桿快速選擇的選單.
+- Hotbar, Quick Slot(快捷欄): 快速使用技能或道具的欄位.
+- Wireframe(線框稿): 用簡單方框規劃介面結構的草稿. 在 3D 中則指只顯示邊線的模式.
+- Mockup(視覺稿): 接近最終外觀, 但沒有完整功能的介面設計.
+- User Flow(使用者流程): 使用者完成目標時經過的步驟和畫面.
+- Information Architecture(資訊架構): 組織和分類介面內容的方法.
+- Anchor(錨點): 決定 UI 元素相對於父物件或螢幕固定位置的設定.
+- Safe Area(安全區域): 避開瀏海, 圓角或電視裁切的可視範圍.
+- Responsive Layout(響應式版面): 依照螢幕大小自動調整的介面配置方式.
+- Canvas(畫布): 放置並繪製 UI 或 2D 圖形的區域.
+- Bitmap Font(點陣字型): 以圖像像素儲存字形的字型.
+- Pixel Font(像素字型): 以像素方塊設計字形的字型.
+- SDF Font(SDF 字型): 用距離場資料算繪, 放大後仍保持清晰的字型.
+- Typography(字體編排): 選擇字型並安排大小, 間距和版面的設計.
+- Kerning(字距微調): 調整特定兩個字元之間距離的處理.
+- UI State(介面狀態): 按鈕的一般, 停留, 按下和停用等外觀狀態.
+- Focus Navigation(焦點導覽): 用鍵盤或手把在 UI 元素間移動選取的方式.
+- Immediate Mode GUI, IMGUI(即時模式介面): 每個影格重新描述介面的 UI 程式模式, 常用於除錯工具.
+- Retained Mode GUI(保留模式介面): 系統保存 UI 元素物件和狀態的 UI 程式模式.
+- Damage Indicator(受擊方向提示): 顯示傷害來源方向的介面.
+- Objective Marker(目標標記): 指示任務目標位置的圖示.
+- Fade In and Fade Out(淡入與淡出): 畫面或元素逐漸出現或消失的轉場.
+
+## 27. 音效與音訊技術
+
+- Sound Design(聲音設計): 為遊戲創作和安排聲音的工作.
+- Sound Effects, SFX(音效): 表示動作, 事件或環境的短聲音.
+- Foley(擬音): 模仿動作並錄製腳步, 衣物等日常聲音的技術.
+- Ambience(環境音): 持續表現地點和氣氛的背景聲音.
+- Soundscape(音景): 由環境音, 音效和音樂共同組成的整體聲音環境.
+- Drone(持續低鳴音): 長時間維持音高或音色, 用來營造氣氛的聲音.
+- Stinger(強調短樂句): 在驚嚇, 勝利或發現事件時播放的短音樂.
+- One-Shot(單次音效): 觸發後只播放一次的聲音.
+- Audio Loop(循環音訊): 可以無縫重複播放的音訊.
+- Audio Cue(聲音提示): 用聲音告知玩家事件或危險的設計.
+- Sound Variation(音效變化): 隨機改變樣本, 音高或音量, 以避免重複感的做法.
+- Pitch Randomization(音高隨機化): 每次播放時小幅改變音高, 以減少重複感的做法.
+- Machine-Gun Effect(機關槍效應): 快速重複播放相同樣本, 使聲音機械且不自然的問題.
+- Round Robin(輪流播放): 依序播放不同樣本, 避免連續重複的方式.
+- Digital Audio Workstation, DAW(數位音訊工作站): 錄音, 編輯, 編曲和混音的軟體.
+- Audio Middleware(音訊中介軟體): 管理互動音訊的工具, 例如 Wwise 和 FMOD.
+- Sample(音訊樣本): 一段錄製的聲音. 也指單一時間點的振幅數值.
+- Sample Rate(取樣率): 每秒記錄聲音振幅的次數.
+- Bit Depth(位元深度): 每個音訊樣本可以表示的數值精度.
+- Waveform(波形): 聲音振幅隨時間變化的形狀.
+- Synthesis(聲音合成): 用電子或數學方式產生聲音的技術.
+- Procedural Audio(程序化音訊): 在執行時用程式和參數即時產生聲音的方法.
+- Oscillator(振盪器): 產生週期性波形的聲音來源.
+- Sine Wave(正弦波): 只有單一頻率的平滑波形.
+- Square Wave(方波): 在兩個值之間切換, 聲音具有復古遊戲感的波形.
+- Sawtooth Wave(鋸齒波): 泛音豐富且聲音明亮的波形.
+- Triangle Wave(三角波): 泛音較少且聲音柔和的波形.
+- White Noise(白雜訊): 各頻率能量平均分布的雜訊.
+- Pink Noise(粉紅雜訊): 頻率越高能量越低, 聽感較平均的雜訊.
+- Brown Noise(棕雜訊): 低頻能量比粉紅雜訊更強的雜訊, 適合製作低沉轟鳴聲.
+- Envelope, ADSR(包絡線): 以起音, 衰減, 延音和釋音控制聲音變化的曲線.
+- Low-Frequency Oscillator, LFO(低頻振盪器): 以低頻率調變音量, 音高或濾波器的振盪器.
+- Frequency Modulation, FM(頻率調變合成): 用一個振盪器改變另一個頻率的合成方法.
+- Granular Synthesis(粒子合成): 把聲音切成極短片段再重新組合的技術.
+- Low-Pass Filter(低通濾波器): 保留低頻並降低高頻的濾波器.
+- High-Pass Filter(高通濾波器): 保留高頻並降低低頻的濾波器.
+- Band-Pass Filter(帶通濾波器): 只保留特定頻率範圍的濾波器.
+- Equalizer, EQ(等化器): 調整不同頻率音量的處理器.
+- Compressor(壓縮器): 降低過大音量, 以縮小動態範圍的處理器.
+- Limiter(限制器): 阻止音量超過指定上限的處理器.
+- Clipping(削波失真): 音量超出可表示範圍, 使波形被切平的失真.
+- Reverb(殘響): 模擬聲音在空間中多次反射的效果.
+- Delay, Echo(延遲回音): 在一段時間後重複播放原聲音的效果.
+- Distortion(失真效果): 改變波形並增加泛音的效果.
+- Panning(聲像定位): 控制聲音在左右聲道的位置.
+- Spatial Audio, 3D Audio(空間音訊): 依照聲源位置呈現方向和距離的音訊技術.
+- HRTF(頭部相關傳輸函數): 描述頭部和耳朵如何影響不同方向聲音的資料.
+- Distance Attenuation(距離衰減): 聲源越遠音量越小的設定.
+- Doppler Effect(都卜勒效應): 聲源與聽者相對移動時, 音高改變的現象.
+- Audio Occlusion(聲音遮蔽): 牆壁阻擋聲音, 使音量和高頻降低的模擬.
+- Audio Listener(音訊接收點): 在 3D 世界中代表玩家耳朵位置的元件.
+- Audio Source(音源元件): 在遊戲世界中播放聲音的元件.
+- Audio Bus(音訊匯流排): 把多個聲音集中控制和處理的通道.
+- Mixing(混音): 平衡各聲音音量, 頻率和位置的工作.
+- Mastering(母帶處理): 對完成混音進行最後音量和音質調整的工作.
+- Ducking(自動壓低音量): 播放重要聲音時, 暫時降低其他聲音的處理.
+- Sidechain(側鏈控制): 用一個音訊訊號控制另一個訊號處理效果的方法.
+- Voice Limiting, Polyphony(同時發聲數限制): 控制同時播放聲音的數量.
+- Loudness, LUFS(響度): 接近人耳感受的音量量測方式和單位.
+- Dynamic Range(動態範圍): 最小聲與最大聲之間的差距.
+- Impact Layering(打擊音效分層): 疊合高頻, 主體和低頻聲音, 製作有力打擊音的方法.
+
+## 28. 音樂
+
+- Background Music, BGM(背景音樂): 遊玩時持續播放, 用來營造氣氛的音樂.
+- Original Soundtrack, OST(原聲帶): 為作品創作的音樂合集.
+- Adaptive Music, Dynamic Music(動態音樂): 依照遊戲狀態改變的音樂.
+- Vertical Layering(垂直分層): 增加或移除樂器層, 以改變音樂強度的方法.
+- Horizontal Re-Sequencing(水平重組): 依照情境切換不同音樂段落的方法.
+- Transition(音樂轉換): 從一段音樂平順切換到另一段的處理.
+- Leitmotif(主導動機): 代表角色, 地點或概念的反覆旋律.
+- Theme(主題曲調): 代表作品, 角色或情感的主要音樂想法.
+- Motif(動機): 短小且容易辨識的音樂片段.
+- Melody(旋律): 依序排列並形成主要線條的音符.
+- Harmony(和聲): 多個音同時或依序形成的音高關係.
+- Chord(和弦): 同時發聲的一組音符.
+- Chord Progression(和弦進行): 多個和弦依序變化的安排.
+- Rhythm(節奏型態): 聲音長短和重音形成的時間模式.
+- Tempo, BPM(音樂速度): 音樂快慢, 常以每分鐘拍數表示.
+- Beat(拍子): 音樂中規律的基本時間單位.
+- Time Signature(拍號): 表示每小節拍數和拍子單位的記號.
+- Bar, Measure(小節): 依照拍號劃分的音樂時間單位.
+- Pitch(音高): 聲音聽起來高或低的程度.
+- Scale(音階): 依照高低順序排列的一組音.
+- Major and Minor(大調與小調): 兩種常見調性. 大調通常較明亮, 小調通常較憂鬱.
+- Mode(調式): 由不同起點和音程排列形成的音階類型.
+- Timbre(音色): 讓不同樂器即使音高相同也能分辨的聲音特質.
+- Texture in Music(音樂織體): 音樂中旋律, 和聲和聲部的疊合方式.
+- Ostinato(固定音型): 持續重複的旋律或節奏片段.
+- Arrangement(編曲): 安排樂器, 段落和聲部的工作.
+- Orchestration(配器): 把音樂分配給不同樂器的工作.
+- Crescendo and Diminuendo(漸強與漸弱): 音量逐漸增加或逐漸降低.
+- Staccato and Legato(斷奏與連奏): 短促分開或平滑連接的演奏方式.
+- Dissonance and Consonance(不協和與協和): 音程造成緊張或穩定感的特性.
+- Syncopation(切分音): 把重音放在非強拍位置的節奏.
+- Chiptune(晶片音樂): 用早期遊戲晶片或類似音色製作的音樂.
+- MIDI(樂器數位介面): 記錄音高, 時間和力度等演奏指令的標準.
+- Tracker(音樂追蹤軟體): 用縱向格子排列樣本和音符的音樂製作工具.
+- Virtual Instrument, VSTi(虛擬樂器): 在電腦中模擬樂器或合成器的軟體.
+- Stem(分軌): 依照鼓, 弦樂或人聲等群組輸出的音訊檔案.
+- Loop Point(循環點): 音樂重複播放時開始和返回的位置.
+- Diegetic Music(劇情內音樂): 來源存在於遊戲世界, 角色也能聽見的音樂.
+
+## 29. 效能與最佳化
+
+- Optimization(最佳化): 改善速度, 記憶體用量或能源消耗的工作.
+- Frame Rate, FPS(畫面更新率): 每秒顯示的影格數量.
+- Frame Time(影格時間): 完成一個影格所需的時間, 60 FPS 約為 16.67 毫秒.
+- Frame Budget(影格預算): 每個影格中各系統可以使用的時間上限.
+- Frame Pacing(影格步調): 每個影格顯示間隔是否平均.
+- Stutter, Hitch(畫面頓挫): 個別影格耗時過長, 造成短暫停頓的現象.
+- 1% Low(1% 低更新率): 最慢 1% 影格的更新率指標, 用來評估順暢度.
+- V-Sync(垂直同步): 讓畫面更新配合螢幕刷新, 以避免撕裂的功能.
+- Variable Refresh Rate, VRR(可變更新率): 讓螢幕刷新率配合遊戲影格的技術.
+- Screen Tearing(畫面撕裂): 同一次螢幕刷新顯示不同影格內容的現象.
+- Profiling(效能分析): 測量程式時間和資源用量, 以找出問題的工作.
+- Profiler(效能分析器): 顯示 CPU, GPU 和記憶體使用狀況的工具.
+- Bottleneck(效能瓶頸): 限制整體速度的最慢部分.
+- CPU-Bound(受 CPU 限制): CPU 工作時間決定影格率的狀態.
+- GPU-Bound(受 GPU 限制): GPU 工作時間決定影格率的狀態.
+- Fill Rate(填充率): GPU 每秒能夠繪製的像素數量.
+- Overdraw(重複繪製): 同一像素在一個影格中被多次繪製.
+- Batching(批次處理): 合併相同狀態的繪製工作, 以減少 draw call 的方法.
+- GPU Instancing(GPU 實例化繪製): 用一次呼叫繪製大量相同網格的技術.
+- Static Batching(靜態批次處理): 事先合併不移動物件的方法.
+- Frustum Culling(視錐剔除): 不處理攝影機視錐外物件的最佳化.
+- Occlusion Culling(遮擋剔除): 不繪製完全被其他物件擋住之物件的最佳化.
+- Distance Culling(距離剔除): 不繪製超過指定距離之物件的最佳化.
+- Level of Detail, LOD(細節層次): 依照距離降低模型, 動畫或 AI 細節的方法.
+- Spatial Partitioning(空間分割): 依照位置組織物件, 以加快查詢的方法.
+- Quadtree(四元樹): 反覆把 2D 空間分成四區的資料結構.
+- Octree(八元樹): 反覆把 3D 空間分成八區的資料結構.
+- Bounding Volume Hierarchy, BVH(包圍體階層): 用階層邊界加快射線和碰撞查詢的結構.
+- Spatial Hashing(空間雜湊): 用格子座標作為鍵值, 快速尋找附近物件的方法.
+- Cache Locality(快取區域性): 把常一起使用的資料放近, 以提高 CPU 快取命中的特性.
+- Cache Miss(快取未命中): 所需資料不在快取中, 必須從較慢記憶體讀取的情況.
+- SIMD(單指令多資料): 用一個指令同時處理多筆資料的技術.
+- Texture Compression(貼圖壓縮): 減少貼圖記憶體和傳輸量的技術, 例如 BC 和 ASTC.
+- Memory Budget(記憶體預算): 各類資源可以使用的記憶體上限.
+- VRAM(顯示記憶體): GPU 儲存貼圖, 網格和緩衝區的記憶體.
+- Memory Allocation(記憶體配置): 向系統取得記憶體空間的操作.
+- GC Spike(垃圾回收尖峰): 垃圾回收造成單一影格時間突然增加的現象.
+- Lazy Loading(延遲載入): 需要資源時才進行載入的做法.
+- Preloading(預先載入): 在使用前先載入資源, 以避免遊玩時停頓的做法.
+- Shader Compilation Stutter(著色器編譯頓挫): 遊玩時首次編譯 shader 而造成的停頓.
+- Dynamic Resolution Scaling, DRS(動態解析度縮放): 依照效能負載自動改變算繪解析度的技術.
+- Upscaling(升頻): 把低解析度畫面重建成高解析度的技術, 例如 DLSS 和 FSR.
+- Frame Generation(影格生成): 在實際算繪影格之間產生額外影格的技術.
+- Time Slicing(時間切分): 把大型工作分散到多個影格執行的方法.
+- Thermal Throttling(過熱降頻): 裝置溫度過高時自動降低效能的現象.
+- Performance Regression(效能退化): 修改後效能比先前版本更差的問題.
+
+## 30. 引擎工具與資源流程
+
+- Unity(Unity 引擎): 使用 C# 的跨平台遊戲引擎.
+- Unreal Engine, UE(Unreal 引擎): Epic Games 開發, 使用 C++ 和 Blueprint 的遊戲引擎.
+- Godot(Godot 引擎): 開放原始碼的 2D 和 3D 遊戲引擎.
+- GameMaker(GameMaker 引擎): 適合快速製作 2D 遊戲的引擎.
+- Blender(Blender 軟體): 開放原始碼的 3D 建模, 動畫和算繪軟體.
+- Digital Content Creation Tool, DCC(數位內容製作工具): 製作模型, 動畫, 貼圖或音訊的軟體.
+- Asset(遊戲資源): 模型, 圖片, 音訊, 動畫和資料等製作內容.
+- Asset Pipeline(資源製作流程): 從製作, 匯出, 轉換到載入資源的流程.
+- Asset Import(資源匯入): 把外部檔案轉換成引擎可用格式的處理.
+- Asset Bundle(資源套件): 可以獨立下載或載入的資源封裝檔.
+- Metadata(中繼資料): 描述檔案設定或屬性的資料.
+- Placeholder Asset(暫代資源): 正式素材完成前使用的臨時內容.
+- Level Editor(關卡編輯器): 用來擺放場景物件和設定關卡的工具.
+- Inspector(屬性檢視面板): 顯示並修改物件參數的編輯器面板.
+- Gizmo(操作輔助圖示): 編輯器中顯示移動, 旋轉或範圍的視覺輔助.
+- Build(建置版本): 編譯並封裝後可以執行的遊戲版本.
+- Build Pipeline(建置流程): 編譯程式, 處理資源並產生版本的步驟.
+- Cooking(資源烹製): 把資源轉換成目標平台最佳化格式的處理.
+- Continuous Integration, CI(持續整合): 提交程式後自動建置和測試的流程.
+- Continuous Delivery, CD(持續交付): 讓通過測試的版本隨時可以發布的流程.
+- Version Control(版本控制): 記錄檔案修改歷史並支援多人合作的系統.
+- Git(Git 版本控制系統): 常用的分散式版本控制系統.
+- Git LFS(Git 大型檔案儲存): 用 Git 管理大型二進位檔案的擴充功能.
+- Perforce(Perforce 版本控制系統): 大型遊戲專案常用的集中式版本控制系統.
+- Branch(分支): 與主要版本分開進行修改的開發路線.
+- Merge Conflict(合併衝突): 不同修改影響同一內容, 系統無法自動合併的情況.
+- Plugin(外掛程式): 擴充引擎或軟體功能的套件.
+- Compiler(編譯器): 把原始碼轉換成機器碼或中介碼的程式.
+- Debugger(除錯器): 可暫停程式並檢查變數和流程的工具.
+- Frame Debugger(影格除錯器): 逐步檢查單一影格繪製過程的工具, 例如 RenderDoc.
+- Debug Draw(除錯繪圖): 在場景中顯示碰撞框, 路徑或射線的輔助功能.
+- Debug Overlay(除錯資訊疊層): 在遊戲畫面上顯示影格率, 座標和狀態等資料的除錯介面.
+- Console Command(主控台指令): 在除錯主控台輸入, 用來修改遊戲狀態的指令.
+- Feature Flag(功能開關): 不修改程式即可啟用或停用功能的設定.
+- Naming Convention(命名規範): 統一檔案, 物件和變數名稱的規則.
+- Engine Source Code(引擎原始碼): 遊戲引擎本身的程式碼.
+- Houdini(Houdini 軟體): 擅長程序化建模和特效的 3D 軟體.
+- Substance Painter(Substance Painter 軟體): 在 3D 模型上繪製 PBR 貼圖的軟體.
+- ZBrush(ZBrush 軟體): 常用於高細節角色和怪物的數位雕刻軟體.
+- Aseprite(Aseprite 軟體): 製作像素圖和像素動畫的軟體.
+- Tiled(Tiled 地圖編輯器): 製作 2D 圖塊地圖的開放原始碼工具.
+
+## 31. 測試與品質保證
+
+- Quality Assurance, QA(品質保證): 透過測試和流程維持產品品質的工作.
+- Bug(程式錯誤): 造成結果與預期不同的缺陷.
+- Glitch(異常現象): 短暫或非預期的畫面, 物理或邏輯錯誤.
+- Exploit(漏洞利用): 玩家利用設計或程式缺陷取得不當優勢的方法.
+- Softlock(軟性卡關): 遊戲仍可操作, 但已無法繼續推進的狀態.
+- Hardlock(硬性當機卡死): 遊戲完全沒有反應, 必須重新啟動的狀態.
+- Crash(當機): 程式發生嚴重錯誤並中止執行.
+- Clipping Through, Noclip(穿模): 角色或物件穿過不應通過之表面的現象.
+- Out of Bounds, OOB(超出邊界): 角色進入設計範圍以外區域的狀態.
+- Reproduction Steps(重現步驟): 讓其他人再次產生相同錯誤的操作步驟.
+- Bug Report(錯誤回報單): 記錄錯誤現象, 環境和重現方式的文件.
+- Severity(嚴重程度): 錯誤對遊戲功能造成影響的大小.
+- Priority(優先順序): 修正錯誤的先後次序.
+- Triage(問題分級): 檢查並安排錯誤嚴重程度和優先順序的工作.
+- Blocker(阻擋性問題): 必須先解決, 否則無法繼續測試或發布的問題.
+- Regression Testing(迴歸測試): 確認修改沒有破壞既有功能的測試.
+- Smoke Testing(冒煙測試): 快速檢查版本基本功能是否正常的測試.
+- Zero Console Errors(零主控台錯誤): 遊戲從載入到執行都不產生主控台錯誤的品質要求.
+- Unit Testing(單元測試): 驗證單一函式或模組的測試.
+- Integration Testing(整合測試): 驗證多個模組能否正確合作的測試.
+- Automated Testing(自動化測試): 用程式執行測試並檢查結果的方法.
+- Test Hook(測試掛鉤): 專供測試讀取狀態或觸發行為的程式介面.
+- Test Harness(測試框架環境): 提供測試資料, 執行控制和結果檢查的輔助程式.
+- Soak Testing(長時間穩定性測試): 長時間執行遊戲, 以找出記憶體洩漏等問題的測試.
+- Stress Testing(壓力測試): 在極高負載下檢查系統表現的測試.
+- Compatibility Testing(相容性測試): 在不同硬體, 系統和裝置上執行的測試.
+- Compliance Testing(平台規範測試): 檢查遊戲是否符合主機或商店規則的測試.
+- Edge Case(邊界情況): 很少發生, 但可能造成錯誤的特殊情況.
+- Heisenbug(海森堡錯誤): 嘗試觀察或除錯時改變或消失的錯誤.
+- Usability Testing(易用性測試): 觀察使用者能否順利理解和操作的測試.
+- A/B Testing(A/B 測試): 把使用者分組, 比較不同版本成效的實驗.
+- Telemetry(遙測): 自動收集遊戲行為和效能資料的機制.
+- Heatmap(熱點圖): 用顏色表示玩家死亡, 移動或點擊集中位置的圖.
+- God Mode(無敵模式): 用於測試, 使角色不會受傷的功能.
+- Cheat Code(作弊碼): 啟用特殊能力或測試功能的指令.
+- Speedrun(速通): 以最快時間完成遊戲的遊玩方式.
+
+## 32. 製作管理與團隊
+
+- Pre-Production(前期製作): 建立概念, 原型, 技術方案和計畫的階段.
+- Production(正式製作): 大量製作內容和功能的主要階段.
+- Post-Production(後期製作): 完成內容後進行修正, 調整和發布準備的階段.
+- Milestone(里程碑): 必須在指定時間完成的重要階段目標.
+- Greenlight(立項核准): 決定專案可以進入下一階段或正式製作.
+- Pre-Alpha(Alpha 前版本): 主要系統仍在建立的早期版本.
+- Alpha(Alpha 版本): 主要功能大致完成, 但內容和品質仍需改善的版本.
+- Beta(Beta 版本): 內容大致完成, 並以修正錯誤為主的版本.
+- Release Candidate, RC(候選發布版本): 沒有發現重大問題就可以發布的版本.
+- Gold Master, GM(黃金母片): 通過驗證, 可以量產或上市的最終版本.
+- Feature Complete(功能完成): 所有計畫功能都已加入的狀態.
+- Content Complete(內容完成): 所有計畫內容都已加入的狀態.
+- Code Freeze(程式碼凍結): 發布前只允許必要修正的時期.
+- Polish(打磨): 改善細節, 流暢度和整體品質的工作.
+- Crunch(趕工加班): 為了期限長時間集中加班的現象.
+- Agile(敏捷開發): 以短週期交付和持續調整為核心的開發方式.
+- Scrum(Scrum 框架): 用固定角色, 會議和 Sprint 管理工作的敏捷框架.
+- Sprint(衝刺週期): Scrum 中固定長度的工作週期.
+- Kanban(看板): 用欄位顯示工作狀態並限制進行中數量的方法.
+- Waterfall(瀑布式開發): 依序完成需求, 設計, 製作和測試的開發方式.
+- Backlog(待辦清單): 等待處理並排序的工作項目.
+- User Story(使用者故事): 從使用者角度描述需求的簡短句子.
+- Definition of Done(完成定義): 工作必須符合才算完成的條件.
+- Producer(製作人): 管理時程, 資源, 溝通和交付的人員.
+- Game Director(遊戲總監): 負責遊戲整體創意方向的人員.
+- Game Designer(遊戲企劃): 設計規則, 系統, 關卡或數值的人員.
+- Level Designer(關卡企劃): 設計關卡空間和遭遇的人員.
+- Technical Artist, TA(技術美術): 連接美術和程式, 處理 shader, 工具和最佳化的人員.
+- Gameplay Programmer(玩法程式設計師): 實作遊戲規則, 操作和戰鬥的人員.
+- Engine Programmer(引擎程式設計師): 開發算繪, 記憶體和平台等底層功能的人員.
+- Tools Programmer(工具程式設計師): 製作內部編輯器和自動化工具的人員.
+- Sound Designer(音效設計師): 製作並整合遊戲聲音的人員.
+- Composer(作曲家): 創作遊戲音樂的人員.
+- Outsourcing(外包): 把部分工作委託給外部團隊.
+- Indie Game(獨立遊戲): 由小型或獨立團隊製作, 通常不受大型發行商控制的遊戲.
+- AAA(3A 大作): 具有高預算和大型團隊的商業遊戲.
+- Game Jam(遊戲開發馬拉松): 在短時間內依主題製作遊戲的活動.
+
+## 33. 發行營運與商業
+
+- Publisher(發行商): 負責資金, 行銷, 發行或營運的公司.
+- Developer(開發商): 負責實際製作遊戲的公司或團隊.
+- Intellectual Property, IP(智慧財產): 作品, 角色, 品牌和技術等受保護權利. 業界也用來指作品品牌.
+- Monetization(營利模式): 遊戲取得收入的方式.
+- Premium(買斷制): 玩家先付費購買再遊玩的模式.
+- Free-to-Play, F2P(免費遊玩): 可以免費遊玩, 並以其他方式獲利的模式.
+- Freemium(免費增值): 基本內容免費, 額外功能或內容收費的模式.
+- In-App Purchase, IAP(應用程式內購買): 在遊戲內購買道具, 貨幣或內容的功能.
+- Microtransaction(小額付費): 以較低價格購買遊戲內內容的交易.
+- Gacha(轉蛋): 用貨幣抽取隨機角色或道具的機制.
+- Loot Box(戰利品箱): 開啟後獲得隨機內容的虛擬箱子.
+- Battle Pass(戰鬥通行證): 在限定期間完成進度並取得獎勵的付費系統.
+- Cosmetic Item(外觀道具): 只改變外觀, 不影響能力的道具.
+- Pay-to-Win, P2W(付費取勝): 付費玩家能取得明顯競爭優勢的設計.
+- Rewarded Ad(獎勵廣告): 玩家觀看廣告後獲得遊戲獎勵的形式.
+- Interstitial Ad(插頁廣告): 在遊戲段落之間顯示的全螢幕廣告.
+- Downloadable Content, DLC(可下載內容): 遊戲發布後可以另外下載或購買的內容.
+- Expansion(資料片): 加入大量故事, 地圖或系統的大型擴充內容.
+- Season Pass(季票): 一次購買多個後續內容的方案.
+- Live Service(持續營運服務): 遊戲發布後持續更新內容和活動的模式.
+- Live Ops(線上營運): 管理活動, 更新, 商店和玩家參與的工作.
+- Early Access(搶先體驗): 遊戲尚未完成時先販售並收集回饋的方式.
+- Demo(試玩版): 讓玩家在購買前體驗部分內容的版本.
+- Soft Launch(小規模上市): 先在少數地區發布, 以測試指標和系統.
+- Patch(修正更新): 修正錯誤或調整內容的更新.
+- Hotfix(緊急修正): 快速處理嚴重問題的小型更新.
+- Patch Notes(更新說明): 列出版本修改內容的公告.
+- Day-One Patch(首日更新): 遊戲發售當天提供的更新.
+- Key Performance Indicator, KPI(關鍵績效指標): 用來衡量目標達成程度的數值指標.
+- Daily Active Users, DAU(每日活躍使用者): 一天內使用遊戲的不重複人數.
+- Monthly Active Users, MAU(每月活躍使用者): 一個月內使用遊戲的不重複人數.
+- Retention Rate(留存率): 玩家在一段時間後仍回來遊玩的比例.
+- Churn Rate(流失率): 在一段時間內停止遊玩的玩家比例.
+- Conversion Rate(轉換率): 完成購買或其他指定行為的玩家比例.
+- ARPU(每位使用者平均收入): 總收入除以使用者人數.
+- Lifetime Value, LTV(顧客終身價值): 玩家在整個使用期間預計帶來的收入.
+- Customer Acquisition Cost, CAC(顧客取得成本): 取得一位新玩家的平均花費.
+- User Acquisition, UA(使用者取得): 透過廣告和行銷吸引新玩家的工作.
+- Funnel Analysis(漏斗分析): 分析玩家在各流程步驟流失比例的方法.
+- Wishlist(願望清單): 玩家在商店標記想購買遊戲的清單.
+- Game Rating(遊戲分級): 依照內容標示適合年齡的制度, 例如 ESRB, PEGI 和台灣遊戲軟體分級.
+- End User License Agreement, EULA(終端使用者授權合約): 規範玩家使用軟體權利和限制的合約.
+- Digital Rights Management, DRM(數位版權管理): 限制未授權複製或使用的技術.
+- Royalty(權利金): 依照銷售或使用情況支付給權利人的費用.
+- Community Management(社群經營): 與玩家溝通並維護討論環境的工作.
+- Press Kit(媒體資料包): 提供媒體使用的介紹, 圖片, 影片和聯絡資料.
+
+## 34. 平台與輸入裝置
+
+- Personal Computer, PC(個人電腦): 使用 Windows, macOS 或 Linux 等系統的遊戲平台.
+- Console(遊戲主機): 專門用來玩遊戲的裝置.
+- Handheld(掌上型遊戲機): 可攜帶並具有內建螢幕的遊戲裝置.
+- Arcade(街機): 放在公共場所, 通常投幣遊玩的遊戲機.
+- Mobile Game(手機遊戲): 在智慧型手機或平板上執行的遊戲.
+- Cloud Gaming(雲端遊戲): 在遠端伺服器執行遊戲, 再把影像串流給玩家的服務.
+- Porting(移植): 把遊戲修改到另一個平台執行的工作.
+- Emulator(模擬器): 模擬其他硬體以執行其軟體的程式.
+- Exclusive(獨占遊戲): 只在特定平台發行的遊戲.
+- Console Generation(主機世代): 同一時期推出之遊戲主機的分類.
+- Development Kit, Devkit(開發機): 供開發者測試和除錯的特殊主機.
+- Gamepad, Controller(手把): 具有搖桿, 按鍵和扳機的輸入裝置.
+- Analog Stick(類比搖桿): 可以偵測方向和傾斜程度的搖桿.
+- Input Dead Zone(搖桿無感區): 忽略搖桿中央微小輸入, 避免飄移的範圍.
+- Stick Drift(搖桿飄移): 沒有操作時, 搖桿仍送出移動訊號的問題.
+- D-Pad(方向鍵): 可以輸入上下左右的十字按鍵.
+- Trigger Button(扳機鍵): 位於手把前側, 可偵測按壓深度的按鍵.
+- WASD(WASD 按鍵配置): 用 W, A, S, D 控制方向的鍵盤配置.
+- Key Binding, Remapping(按鍵設定): 讓玩家自行更改操作按鍵的功能.
+- Mouse Sensitivity(滑鼠靈敏度): 滑鼠移動距離與遊戲轉動幅度的比例.
+- Polling Rate(輪詢率): 裝置每秒回報輸入狀態的次數.
+- Virtual Joystick(虛擬搖桿): 顯示在觸控螢幕上的模擬搖桿.
+- Touch Gesture(觸控手勢): 點擊, 滑動和雙指縮放等觸控操作.
+- Gyro Aiming(陀螺儀瞄準): 用裝置傾斜或旋轉控制瞄準的方式.
+- Simultaneous Input Handling(同時輸入處理): 正確處理多個按鍵同時按下的機制.
+- Refresh Rate(螢幕更新率): 螢幕每秒更新影像的次數, 以 Hz 表示.
+- Native Resolution(原生解析度): 螢幕實際擁有的像素解析度.
+- Device Pixel Ratio, DPR(裝置像素比): 實體像素與邏輯像素的比例.
+- Achievement, Trophy(成就): 完成特定目標後獲得的紀錄或獎章.
+- Cloud Save(雲端存檔): 把進度儲存在網路伺服器, 供不同裝置使用的功能.
+
+## 35. 無障礙與在地化
+
+- Accessibility, a11y(無障礙設計): 讓不同能力的玩家都能使用遊戲的設計.
+- Colorblind Mode(色盲模式): 調整顏色或加入圖案, 協助色覺差異玩家的功能.
+- Subtitles(字幕): 顯示角色對話內容的文字.
+- Closed Captions, CC(隱藏式字幕): 除了對話, 也描述重要聲音的可開關字幕.
+- Text Scaling(文字縮放): 讓玩家調整文字大小的功能.
+- High Contrast Mode(高對比模式): 增加重要元素與背景差異的顯示模式.
+- Screen Reader(螢幕閱讀器): 把介面文字轉換成語音或點字的工具.
+- Text-to-Speech, TTS(文字轉語音): 用合成語音唸出文字的技術.
+- Assist Mode(輔助模式): 降低操作或難度需求的可選設定.
+- Hold vs. Toggle(按住或切換): 讓玩家選擇持續按住或按一次啟用的操作設定.
+- Photosensitivity(光敏感): 對閃爍或特定圖案容易產生不適或癲癇的狀況.
+- Reduced Motion(減少動態效果): 降低震動, 縮放或快速移動效果的設定.
+- Motion Sickness(動暈症): 視覺移動與身體感受不一致造成的不適.
+- Audio Description(口述影像): 用旁白描述重要視覺內容的功能.
+- One-Handed Controls(單手操作): 只用一隻手就能完成遊戲操作的設定.
+- Internationalization, i18n(國際化): 讓程式能支援不同語言和地區的準備工作.
+- Localization, l10n(在地化): 依照地區翻譯並調整文化, 格式和內容的工作.
+- String Table(字串表): 集中儲存各語言文字的資料表.
+- Pseudo-Localization(偽在地化): 用加長或特殊字元替代文字, 以測試介面支援的方法.
+- Text Expansion(文字膨脹): 翻譯後文字變長, 可能超出介面的現象.
+- Font Fallback(備用字型): 原字型缺少字元時, 自動使用其他字型的機制.
+- Right-to-Left Layout, RTL(由右至左版面): 支援阿拉伯文和希伯來文等文字方向的版面.
+- Culturalization(文化調整): 修改可能造成誤解或冒犯之內容的工作.
+- Localization Testing, LQA(在地化測試): 檢查翻譯, 顯示和文化適合性的測試.
+
+## 36. VR 與 AR
+
+- Virtual Reality, VR(虛擬實境): 用頭戴裝置讓玩家進入虛擬環境的技術.
+- Augmented Reality, AR(擴增實境): 把虛擬內容疊加到真實世界的技術.
+- Mixed Reality, MR(混合實境): 讓虛擬物件與真實空間互動的技術.
+- Extended Reality, XR(延展實境): VR, AR 和 MR 的總稱.
+- Head-Mounted Display, HMD(頭戴式顯示器): 戴在頭上顯示虛擬畫面的裝置.
+- Six Degrees of Freedom, 6DoF(六自由度): 同時追蹤三個軸的位置和旋轉.
+- Three Degrees of Freedom, 3DoF(三自由度): 只追蹤頭部或裝置旋轉, 不追蹤位置.
+- Inside-Out Tracking(由內而外追蹤): 由頭戴裝置本身的攝影機追蹤位置.
+- Outside-In Tracking(由外而內追蹤): 由外部感測器追蹤頭戴裝置和控制器.
+- Hand Tracking(手部追蹤): 用攝影機或感測器辨識手和手指動作.
+- Eye Tracking(眼動追蹤): 偵測使用者注視方向的技術.
+- Foveated Rendering(注視點算繪): 只在視線中心使用高品質, 並降低周圍品質的技術.
+- Stereoscopic Rendering(立體算繪): 為左右眼產生不同影像, 以形成深度感.
+- Interpupillary Distance, IPD(瞳距): 兩眼瞳孔中心之間的距離.
+- Room-Scale VR(房間尺度 VR): 玩家可以在真實空間中走動的 VR 體驗.
+- Teleport Locomotion(傳送式移動): 玩家指定位置後瞬間移動, 用來降低 VR 不適.
+- Snap Turning(分段轉向): 每次以固定角度轉向, 用來減少 VR 暈眩.
+- Passthrough(透視影像): 在頭戴裝置中顯示真實環境影像的功能.
+- Presence(臨場感): 使用者相信自己身處虛擬環境的感受.
+- Spatial Anchor(空間定位點): 把虛擬物件固定在真實位置的資料.
+- Plane Detection(平面偵測): 尋找地板, 桌面或牆壁位置的 AR 功能.
+- Reprojection(重新投影): 依照最新頭部方向調整舊影格, 以補足掉格的技術.
+
+## 37. Web 遊戲技術
+
+- WebGL(網頁圖形介面): 在瀏覽器中使用 GPU 算繪 2D 和 3D 圖形的 API.
+- WebGPU(新一代網頁圖形介面): 提供現代 GPU 算繪和運算功能的瀏覽器 API.
+- three.js(three.js 函式庫): 簡化 WebGL 和 WebGPU 3D 開發的 JavaScript 函式庫.
+- Babylon.js(Babylon.js 引擎): 功能完整的網頁 3D 引擎.
+- PixiJS(PixiJS 函式庫): 高效能的網頁 2D 算繪函式庫.
+- Phaser(Phaser 框架): 製作網頁 2D 遊戲的 JavaScript 框架.
+- HTML5 Canvas(HTML5 畫布): 用 JavaScript 繪製圖形的 HTML 元素.
+- requestAnimationFrame, rAF(瀏覽器影格排程): 在瀏覽器下一次重繪前執行更新函式的 API.
+- Web Audio API(網頁音訊介面): 在瀏覽器中合成, 處理和播放聲音的 API.
+- AudioContext(音訊環境): 管理 Web Audio 節點和播放時間的物件.
+- Audio Node(音訊節點): Web Audio 中負責產生, 處理或輸出聲音的單位.
+- Autoplay Policy(自動播放政策): 瀏覽器要求使用者互動後才能播放聲音的限制.
+- User Gesture(使用者手勢): 點擊, 觸控或按鍵等可解除瀏覽器限制的操作.
+- Gamepad API(手把介面): 讓網頁讀取遊戲手把狀態的 API.
+- Pointer Lock(滑鼠鎖定): 隱藏並鎖定滑鼠, 以取得連續移動量的功能.
+- Fullscreen API(全螢幕介面): 讓網頁元素以全螢幕顯示的 API.
+- WebAssembly, Wasm(WebAssembly): 讓編譯後程式在瀏覽器中接近原生速度執行的格式.
+- Web Worker(網頁背景執行緒): 在主執行緒以外執行 JavaScript 的功能.
+- OffscreenCanvas(離屏畫布): 可以在 Web Worker 中繪圖的畫布.
+- WebSocket(網頁雙向通訊協定): 在瀏覽器和伺服器間保持雙向連線的協定.
+- WebRTC(網頁即時通訊技術): 在瀏覽器之間傳送語音, 影像和資料的技術.
+- WebXR(網頁延展實境介面): 在瀏覽器中支援 VR 和 AR 的 API.
+- Local Storage(本機儲存空間): 在瀏覽器中儲存少量文字資料的功能.
+- IndexedDB(瀏覽器資料庫): 在瀏覽器中儲存大量結構化資料的資料庫.
+- Content Delivery Network, CDN(內容傳遞網路): 從鄰近伺服器快速提供檔案的網路.
+- Self-Contained HTML(自包含 HTML): 把程式, 樣式和資源集中在單一 HTML 檔案的交付方式.
+- Bundler(打包工具): 合併並最佳化網頁程式和資源的工具, 例如 Vite 和 webpack.
+- Minification(程式碼最小化): 移除空白並縮短名稱, 以減少檔案大小的處理.
+- Data URI(資料 URI): 把檔案內容編碼後直接放入網址或 HTML 的格式.
+- Import Map(匯入對應表): 指定瀏覽器如何解析 JavaScript 模組名稱的設定.
+- Resize Handling(視窗縮放處理): 視窗大小改變時更新畫布, 攝影機和 UI 的程式.
+- Context Lost(繪圖環境遺失): GPU 資源遭瀏覽器或系統釋放, 必須重新建立的狀態.
+- Progressive Web App, PWA(漸進式網頁應用程式): 可以安裝並支援離線使用的網頁應用程式.
